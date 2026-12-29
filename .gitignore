@@ -70,3 +70,6 @@ ehthumbs.db
 
 # Vercel Local Cache
 .vercel/
+
+# Nested duplicate project snapshot (keep local copy untracked)
+/anti 1/
