@@ -1,0 +1,3856 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "name": "System Administrator",
+      "email": "admin@evcharge.com",
+      "passwordHash": "$2a$10$pquC4WkK1sW9uIlWl/C/4OxjlxW7dgfJ2YSMb6Ubx64NC9NjJYn7K",
+      "role": "admin",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "usr_demo",
+      "name": "Alex Mercer",
+      "email": "alex@example.com",
+      "passwordHash": "$2a$10$pquC4WkK1sW9uIlWl/C/4OxjlxW7dgfJ2YSMb6Ubx64NC9NjJYn7K",
+      "role": "user",
+      "vehicle": {
+        "id": "custom_1793380248419",
+        "brand": "VoltNext Innovations",
+        "model": "NeoGlide Electric Scooter",
+        "category": "Electric Scooter",
+        "batteryCapacityKWh": 4.2,
+        "preferredConnector": "16A 3-Pin Socket",
+        "compatibleConnectors": [
+          "16A 3-Pin Socket"
+        ],
+        "maxChargingSpeedKW": 2.5,
+        "currentBatteryPercent": 50,
+        "targetBatteryPercent": 90,
+        "isCustom": true
+      },
+      "location": {
+        "name": "Downtown Silicon Center",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "createdAt": "2026-02-15T14:30:00Z",
+      "vehicles": [
+        {
+          "model": "Tesla Model 3 Long Range",
+          "batteryCapacityKWh": 78.1,
+          "currentBatteryPercent": 24,
+          "targetBatteryPercent": 85,
+          "preferredConnector": "CCS2",
+          "maxChargingSpeedKW": 250,
+          "category": "four-wheeler",
+          "isPrimary": true
+        },
+        {
+          "id": "usr_veh_1793380248429",
+          "brand": "Tata",
+          "model": "Tata Nexon EV Long Range",
+          "category": "Electric Car",
+          "batteryCapacityKWh": 40.5,
+          "currentBatteryPercent": 40,
+          "targetBatteryPercent": 85,
+          "preferredConnector": "CCS2",
+          "compatibleConnectors": [
+            "CCS2"
+          ],
+          "maxChargingSpeedKW": 50,
+          "rangeKm": 300,
+          "image": "",
+          "nickname": "",
+          "addedAt": "2026-10-30T17:10:48.429Z"
+        }
+      ]
+    },
+    {
+      "id": "usr_1793371103332",
+      "name": "pradeep m",
+      "email": "pradeep@gmail.com",
+      "passwordHash": "$2a$10$FCOa9JMC.HfpmXdsR5liYO.ZnzNwZC4HYewJ6fpi2QS8.6F.4xrxC",
+      "role": "user",
+      "vehicle": {
+        "model": "BMW i4 eDrive40",
+        "batteryCapacityKWh": 84,
+        "currentBatteryPercent": 35,
+        "targetBatteryPercent": 85,
+        "preferredConnector": "CCS2",
+        "maxChargingSpeedKW": 50,
+        "category": "four-wheeler"
+      },
+      "location": {
+        "name": "Coimbatore / Bengaluru Central",
+        "lat": 11.018,
+        "lng": 76.964
+      },
+      "createdAt": "2026-10-30T14:38:23.332Z",
+      "vehicles": [
+        {
+          "model": "BMW i4 eDrive40",
+          "batteryCapacityKWh": 84,
+          "currentBatteryPercent": 35,
+          "targetBatteryPercent": 85,
+          "preferredConnector": "CCS2",
+          "maxChargingSpeedKW": 50,
+          "category": "four-wheeler",
+          "isPrimary": true
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "st_1",
+      "name": "VoltNex Supercharge Hub",
+      "location": "Tech Boulevard & 4th Avenue, Silicon Center",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2",
+        "16A 3-Pin Socket",
+        "Ather Grid / LEVC",
+        "CHAdeMO"
+      ],
+      "totalPorts": 8,
+      "availablePorts": 6,
+      "chargingSpeed": 180,
+      "powerCategory": "Ultra-Fast DC",
+      "pricePerKWh": 23.24,
+      "operatingStatus": "Online",
+      "operatingHours": "24/7",
+      "amenities": [
+        "EV Lounge",
+        "Cafe Coffee Day",
+        "Restrooms",
+        "Free High-Speed Wi-Fi",
+        "24/7 CCTV"
+      ],
+      "rating": 4.9,
+      "reviewsCount": 238,
+      "queueCount": 10,
+      "connectors": [
+        {
+          "id": "conn_1_1",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Available",
+          "slot": "Slot 1 (CCS2 180kW)"
+        },
+        {
+          "id": "conn_1_2",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Available",
+          "slot": "Slot 2 (CCS2 180kW)"
+        },
+        {
+          "id": "conn_1_3",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Occupied",
+          "slot": "Slot 3 (CCS2 120kW)"
+        },
+        {
+          "id": "conn_1_4",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 4 (CCS2 120kW)"
+        },
+        {
+          "id": "conn_1_5",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 5 (Type 2 22kW)"
+        },
+        {
+          "id": "conn_1_6",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 6 (16A Socket 3.3kW)"
+        },
+        {
+          "id": "conn_1_7",
+          "type": "Ather Grid / LEVC",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 7 (Ather Grid 3.3kW)"
+        },
+        {
+          "id": "conn_1_8",
+          "type": "CHAdeMO",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 8 (CHAdeMO 50kW)"
+        }
+      ],
+      "distanceKm": 222,
+      "estimatedTravelMinutes": 381,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 20,
+      "totalTimeToStartChargingMinutes": 401
+    },
+    {
+      "id": "st_2",
+      "name": "EcoCharge Rapid Station",
+      "location": "Greenway Retail Park, Near Metro Terminal 2",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 12.985,
+        "lng": 77.605
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "totalPorts": 6,
+      "availablePorts": 4,
+      "chargingSpeed": 120,
+      "powerCategory": "Fast DC",
+      "pricePerKWh": 19.92,
+      "operatingStatus": "Online",
+      "operatingHours": "06:00 AM - 11:00 PM",
+      "amenities": [
+        "Starbucks Cafe",
+        "Supermarket",
+        "Wheelchair Accessible",
+        "Restrooms"
+      ],
+      "rating": 4.7,
+      "reviewsCount": 184,
+      "queueCount": 5,
+      "connectors": [
+        {
+          "id": "conn_2_1",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 1 (CCS2 120kW)"
+        },
+        {
+          "id": "conn_2_2",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Occupied",
+          "slot": "Slot 2 (CCS2 120kW)"
+        },
+        {
+          "id": "conn_2_3",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 3 (CCS2 60kW)"
+        },
+        {
+          "id": "conn_2_4",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Occupied",
+          "slot": "Slot 4 (CCS2 60kW)"
+        },
+        {
+          "id": "conn_2_5",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 5 (Type 2 22kW)"
+        },
+        {
+          "id": "conn_2_6",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 6 (16A Socket 3.3kW)"
+        }
+      ],
+      "distanceKm": 223.7,
+      "estimatedTravelMinutes": 383,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 20,
+      "totalTimeToStartChargingMinutes": 403
+    },
+    {
+      "id": "st_3",
+      "name": "AeroVolt High-Power Plaza",
+      "location": "Airport Expressway, Mile Marker 14",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 13.035,
+        "lng": 77.62
+      },
+      "chargerTypes": [
+        "CCS2",
+        "CHAdeMO"
+      ],
+      "totalPorts": 10,
+      "availablePorts": 7,
+      "chargingSpeed": 240,
+      "powerCategory": "Hyper-Fast DC",
+      "pricePerKWh": 26.56,
+      "operatingStatus": "Online",
+      "operatingHours": "24/7",
+      "amenities": [
+        "Diner & Food Court",
+        "EV Diagnostic Bay",
+        "Driver Lounge",
+        "Restrooms",
+        "ATM"
+      ],
+      "rating": 4.95,
+      "reviewsCount": 310,
+      "queueCount": 16,
+      "connectors": [
+        {
+          "id": "conn_3_1",
+          "type": "CCS2",
+          "powerKW": 240,
+          "status": "Available",
+          "slot": "Slot 1"
+        },
+        {
+          "id": "conn_3_2",
+          "type": "CCS2",
+          "powerKW": 240,
+          "status": "Available",
+          "slot": "Slot 2"
+        },
+        {
+          "id": "conn_3_3",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Available",
+          "slot": "Slot 3"
+        },
+        {
+          "id": "conn_3_4",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Occupied",
+          "slot": "Slot 4"
+        },
+        {
+          "id": "conn_3_5",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 5"
+        },
+        {
+          "id": "conn_3_6",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 6"
+        },
+        {
+          "id": "conn_3_7",
+          "type": "CHAdeMO",
+          "powerKW": 60,
+          "status": "Occupied",
+          "slot": "Slot 7"
+        },
+        {
+          "id": "conn_3_8",
+          "type": "CHAdeMO",
+          "powerKW": 60,
+          "status": "Occupied",
+          "slot": "Slot 8"
+        },
+        {
+          "id": "conn_3_9",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 9"
+        },
+        {
+          "id": "conn_3_10",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 10"
+        }
+      ],
+      "distanceKm": 229.5,
+      "estimatedTravelMinutes": 393,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 20,
+      "totalTimeToStartChargingMinutes": 413
+    },
+    {
+      "id": "st_4",
+      "name": "Zenith City Center EV Port",
+      "location": "Grand Central Mall, Basement B2",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 12.955,
+        "lng": 77.58
+      },
+      "chargerTypes": [
+        "Type 2",
+        "16A 3-Pin Socket",
+        "Ather Grid / LEVC",
+        "CCS2"
+      ],
+      "totalPorts": 6,
+      "availablePorts": 1,
+      "chargingSpeed": 50,
+      "powerCategory": "Fast DC",
+      "pricePerKWh": 18.26,
+      "operatingStatus": "Online",
+      "operatingHours": "08:00 AM - 11:30 PM",
+      "amenities": [
+        "Shopping Mall",
+        "Cinema",
+        "Food Court",
+        "Valet Parking"
+      ],
+      "rating": 4.5,
+      "reviewsCount": 142,
+      "queueCount": 8,
+      "connectors": [
+        {
+          "id": "conn_4_1",
+          "type": "CCS2",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 1 (CCS2 50kW)"
+        },
+        {
+          "id": "conn_4_2",
+          "type": "CCS2",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 2 (CCS2 50kW)"
+        },
+        {
+          "id": "conn_4_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 3 (Type 2 22kW)"
+        },
+        {
+          "id": "conn_4_4",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 4 (Type 2 22kW)"
+        },
+        {
+          "id": "conn_4_5",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 5 (16A Socket 3.3kW)"
+        },
+        {
+          "id": "conn_4_6",
+          "type": "Ather Grid / LEVC",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 6 (Ather Grid 3.3kW)"
+        }
+      ],
+      "distanceKm": 219.8,
+      "estimatedTravelMinutes": 377,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 40,
+      "totalTimeToStartChargingMinutes": 417
+    },
+    {
+      "id": "st_5",
+      "name": "SunPower Solar EV Grid",
+      "location": "Renewable Energy Park, South Bypass Rd",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 12.92,
+        "lng": 77.61
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "totalPorts": 4,
+      "availablePorts": 4,
+      "chargingSpeed": 60,
+      "powerCategory": "Fast DC (Solar Powered)",
+      "pricePerKWh": 15.77,
+      "operatingStatus": "Online",
+      "operatingHours": "07:00 AM - 09:00 PM",
+      "amenities": [
+        "Solar Canopy",
+        "Organic Juice Bar",
+        "Park Bench",
+        "Air Pump"
+      ],
+      "rating": 4.8,
+      "reviewsCount": 95,
+      "queueCount": 3,
+      "connectors": [
+        {
+          "id": "conn_5_1",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 1 (CCS2 60kW)"
+        },
+        {
+          "id": "conn_5_2",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 2 (CCS2 60kW)"
+        },
+        {
+          "id": "conn_5_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 3 (Type 2 22kW)"
+        },
+        {
+          "id": "conn_5_4",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 4 (16A Socket 3.3kW)"
+        }
+      ],
+      "distanceKm": 216.9,
+      "estimatedTravelMinutes": 372,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 0,
+      "totalTimeToStartChargingMinutes": 372
+    },
+    {
+      "id": "st_6",
+      "name": "PulsePoint West Station",
+      "location": "Westside Industrial Avenue, Gate 3",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 12.98,
+        "lng": 77.53
+      },
+      "chargerTypes": [
+        "CCS2",
+        "CHAdeMO",
+        "Type 2"
+      ],
+      "totalPorts": 6,
+      "availablePorts": 0,
+      "chargingSpeed": 90,
+      "powerCategory": "Fast DC",
+      "pricePerKWh": 20.75,
+      "operatingStatus": "Busy",
+      "operatingHours": "24/7",
+      "amenities": [
+        "Restrooms",
+        "Snack Vending",
+        "Security Guard"
+      ],
+      "rating": 4.2,
+      "reviewsCount": 68,
+      "queueCount": 12,
+      "connectors": [
+        {
+          "id": "conn_6_1",
+          "type": "CCS2",
+          "powerKW": 90,
+          "status": "Occupied",
+          "slot": "Slot 1"
+        },
+        {
+          "id": "conn_6_2",
+          "type": "CCS2",
+          "powerKW": 90,
+          "status": "Occupied",
+          "slot": "Slot 2"
+        },
+        {
+          "id": "conn_6_3",
+          "type": "CCS2",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 3"
+        },
+        {
+          "id": "conn_6_4",
+          "type": "CHAdeMO",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 4"
+        },
+        {
+          "id": "conn_6_5",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 5"
+        },
+        {
+          "id": "conn_6_6",
+          "type": "Type 2",
+          "powerKW": 11,
+          "status": "Occupied",
+          "slot": "Slot 6"
+        }
+      ],
+      "distanceKm": 221.2,
+      "estimatedTravelMinutes": 379,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 60,
+      "totalTimeToStartChargingMinutes": 439
+    },
+    {
+      "id": "st_7",
+      "name": "ElectraWay North Interchange",
+      "location": "North Orbital Ring Rd, Exit 9B",
+      "city": "Bengaluru",
+      "coordinates": {
+        "lat": 13.06,
+        "lng": 77.57
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2"
+      ],
+      "totalPorts": 4,
+      "availablePorts": 0,
+      "chargingSpeed": 150,
+      "powerCategory": "Ultra-Fast DC",
+      "pricePerKWh": 22.41,
+      "operatingStatus": "Maintenance",
+      "operatingHours": "Temporarily Closed",
+      "amenities": [
+        "Highway Rest Area"
+      ],
+      "rating": 4,
+      "reviewsCount": 45,
+      "queueCount": 0,
+      "connectors": [
+        {
+          "id": "conn_7_1",
+          "type": "CCS2",
+          "powerKW": 150,
+          "status": "Maintenance",
+          "slot": "Slot 1"
+        },
+        {
+          "id": "conn_7_2",
+          "type": "CCS2",
+          "powerKW": 150,
+          "status": "Maintenance",
+          "slot": "Slot 2"
+        },
+        {
+          "id": "conn_7_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Maintenance",
+          "slot": "Slot 3"
+        },
+        {
+          "id": "conn_7_4",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Maintenance",
+          "slot": "Slot 4"
+        }
+      ],
+      "distanceKm": 230.9,
+      "estimatedTravelMinutes": 396,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 20,
+      "totalTimeToStartChargingMinutes": 416
+    },
+    {
+      "id": "cbe_st_1",
+      "name": "VoltNex Hub (Station A)",
+      "location": "Cross Cut Road, Gandhipuram",
+      "city": "Coimbatore",
+      "coordinates": {
+        "lat": 11.018,
+        "lng": 76.964
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2",
+        "16A 3-Pin Socket",
+        "Ather Grid / LEVC"
+      ],
+      "totalPorts": 6,
+      "availablePorts": 1,
+      "chargingSpeed": 120,
+      "powerCategory": "Fast DC",
+      "pricePerKWh": 21.5,
+      "operatingStatus": "Online",
+      "operatingHours": "24/7",
+      "amenities": [
+        "EV Waiting Lounge",
+        "Restrooms",
+        "Free Wi-Fi",
+        "Snack Bar"
+      ],
+      "rating": 4.8,
+      "reviewsCount": 92,
+      "queueCount": 10,
+      "connectors": [
+        {
+          "id": "cbe_conn_1_1",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 1 (CCS2 120kW)"
+        },
+        {
+          "id": "cbe_conn_1_2",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Occupied",
+          "slot": "Slot 2 (CCS2 120kW)"
+        },
+        {
+          "id": "cbe_conn_1_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 3 (Type 2 22kW)"
+        },
+        {
+          "id": "cbe_conn_1_4",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 4 (16A Socket 3.3kW)"
+        },
+        {
+          "id": "cbe_conn_1_5",
+          "type": "Ather Grid / LEVC",
+          "powerKW": 3.3,
+          "status": "Occupied",
+          "slot": "Slot 5 (Ather Grid 3.3kW)"
+        },
+        {
+          "id": "cbe_conn_1_6",
+          "type": "CHAdeMO",
+          "powerKW": 50,
+          "status": "Occupied",
+          "slot": "Slot 6 (CHAdeMO 50kW)"
+        }
+      ],
+      "distanceKm": 12.3,
+      "estimatedTravelMinutes": 21,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 40,
+      "totalTimeToStartChargingMinutes": 61
+    },
+    {
+      "id": "cbe_st_2",
+      "name": "EcoCharge Rapid (Station B)",
+      "location": "Avinashi Road, Peelamedu",
+      "city": "Coimbatore",
+      "coordinates": {
+        "lat": 11.026,
+        "lng": 77.005
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "totalPorts": 8,
+      "availablePorts": 3,
+      "chargingSpeed": 180,
+      "powerCategory": "Ultra-Fast DC",
+      "pricePerKWh": 22,
+      "operatingStatus": "Online",
+      "operatingHours": "24/7",
+      "amenities": [
+        "Coffee Day",
+        "Driver Lounge",
+        "Restrooms",
+        "CCTV Security"
+      ],
+      "rating": 4.9,
+      "reviewsCount": 145,
+      "queueCount": 5,
+      "connectors": [
+        {
+          "id": "cbe_conn_2_1",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Available",
+          "slot": "Slot 1 (CCS2 180kW)"
+        },
+        {
+          "id": "cbe_conn_2_2",
+          "type": "CCS2",
+          "powerKW": 180,
+          "status": "Available",
+          "slot": "Slot 2 (CCS2 180kW)"
+        },
+        {
+          "id": "cbe_conn_2_3",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Available",
+          "slot": "Slot 3 (CCS2 120kW)"
+        },
+        {
+          "id": "cbe_conn_2_4",
+          "type": "CCS2",
+          "powerKW": 120,
+          "status": "Occupied",
+          "slot": "Slot 4 (CCS2 120kW)"
+        },
+        {
+          "id": "cbe_conn_2_5",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 5 (Type 2 22kW)"
+        },
+        {
+          "id": "cbe_conn_2_6",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 6 (Type 2 22kW)"
+        },
+        {
+          "id": "cbe_conn_2_7",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Occupied",
+          "slot": "Slot 7 (16A Socket 3.3kW)"
+        },
+        {
+          "id": "cbe_conn_2_8",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Occupied",
+          "slot": "Slot 8 (16A Socket 3.3kW)"
+        }
+      ],
+      "distanceKm": 7.7,
+      "estimatedTravelMinutes": 13,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 20,
+      "totalTimeToStartChargingMinutes": 33
+    },
+    {
+      "id": "cbe_st_3",
+      "name": "GreenGrid Power (Station C)",
+      "location": "DB Road, RS Puram",
+      "city": "Coimbatore",
+      "coordinates": {
+        "lat": 11.01,
+        "lng": 76.948
+      },
+      "chargerTypes": [
+        "Type 2",
+        "16A 3-Pin Socket",
+        "CCS2"
+      ],
+      "totalPorts": 6,
+      "availablePorts": 1,
+      "chargingSpeed": 90,
+      "powerCategory": "Fast DC",
+      "pricePerKWh": 19.5,
+      "operatingStatus": "Online",
+      "operatingHours": "06:00 AM - 11:00 PM",
+      "amenities": [
+        "Shopping Complex",
+        "Restrooms",
+        "Restaurant"
+      ],
+      "rating": 4.6,
+      "reviewsCount": 78,
+      "queueCount": 16,
+      "connectors": [
+        {
+          "id": "cbe_conn_3_1",
+          "type": "CCS2",
+          "powerKW": 90,
+          "status": "Occupied",
+          "slot": "Slot 1 (CCS2 90kW)"
+        },
+        {
+          "id": "cbe_conn_3_2",
+          "type": "CCS2",
+          "powerKW": 90,
+          "status": "Occupied",
+          "slot": "Slot 2 (CCS2 90kW)"
+        },
+        {
+          "id": "cbe_conn_3_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 3 (Type 2 22kW)"
+        },
+        {
+          "id": "cbe_conn_3_4",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 4 (Type 2 22kW)"
+        },
+        {
+          "id": "cbe_conn_3_5",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Available",
+          "slot": "Slot 5 (16A Socket 3.3kW)"
+        },
+        {
+          "id": "cbe_conn_3_6",
+          "type": "16A 3-Pin Socket",
+          "powerKW": 3.3,
+          "status": "Occupied",
+          "slot": "Slot 6 (16A Socket 3.3kW)"
+        }
+      ],
+      "distanceKm": 14.2,
+      "estimatedTravelMinutes": 24,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 60,
+      "totalTimeToStartChargingMinutes": 84
+    },
+    {
+      "id": "cbe_st_4",
+      "name": "TechPark Solar Grid",
+      "location": "Keeranatham Road, Saravanampatti",
+      "city": "Coimbatore",
+      "coordinates": {
+        "lat": 11.08,
+        "lng": 76.995
+      },
+      "chargerTypes": [
+        "CCS2",
+        "Type 2"
+      ],
+      "totalPorts": 4,
+      "availablePorts": 1,
+      "chargingSpeed": 60,
+      "powerCategory": "Fast DC (Solar Powered)",
+      "pricePerKWh": 16.5,
+      "operatingStatus": "Online",
+      "operatingHours": "07:00 AM - 10:00 PM",
+      "amenities": [
+        "Solar Canopy",
+        "Cafe",
+        "Restrooms"
+      ],
+      "rating": 4.7,
+      "reviewsCount": 54,
+      "queueCount": 12,
+      "connectors": [
+        {
+          "id": "cbe_conn_4_1",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 1"
+        },
+        {
+          "id": "cbe_conn_4_2",
+          "type": "CCS2",
+          "powerKW": 60,
+          "status": "Available",
+          "slot": "Slot 2"
+        },
+        {
+          "id": "cbe_conn_4_3",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Available",
+          "slot": "Slot 3"
+        },
+        {
+          "id": "cbe_conn_4_4",
+          "type": "Type 2",
+          "powerKW": 22,
+          "status": "Occupied",
+          "slot": "Slot 4"
+        }
+      ],
+      "distanceKm": 9.6,
+      "estimatedTravelMinutes": 16,
+      "travelTimeType": "estimate_35kmh",
+      "queueWaitMinutes": 60,
+      "totalTimeToStartChargingMinutes": 76
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "v_1",
+      "brand": "Tesla",
+      "model": "Tesla Model 3 Long Range",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 78.1,
+      "maxChargingSpeedKW": 250,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.15,
+      "rangeKm": 520,
+      "image": "assets/vehicles/bmw_i4.svg"
+    },
+    {
+      "id": "v_2",
+      "model": "Tata Nexon EV Max",
+      "brand": "Tata",
+      "batteryCapacityKWh": 40.5,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "efficiencyKWhPerKm": 0.13,
+      "rangeKm": 312
+    },
+    {
+      "id": "v_3",
+      "model": "MG ZS EV",
+      "brand": "MG",
+      "batteryCapacityKWh": 50.3,
+      "maxChargingSpeedKW": 60,
+      "preferredConnector": "CCS2",
+      "efficiencyKWhPerKm": 0.16,
+      "rangeKm": 360
+    },
+    {
+      "id": "v_4",
+      "model": "Hyundai Ioniq 5",
+      "brand": "Hyundai",
+      "batteryCapacityKWh": 72.6,
+      "maxChargingSpeedKW": 220,
+      "preferredConnector": "CCS2",
+      "efficiencyKWhPerKm": 0.17,
+      "rangeKm": 480
+    },
+    {
+      "id": "v_5",
+      "brand": "Nissan",
+      "model": "Nissan Leaf e+",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 62,
+      "maxChargingSpeedKW": 70,
+      "preferredConnector": "CHAdeMO",
+      "compatibleConnectors": [
+        "CHAdeMO"
+      ],
+      "efficiencyKWhPerKm": 0.16,
+      "rangeKm": 385,
+      "image": "assets/vehicles/tata_punch.svg"
+    },
+    {
+      "id": "v_6",
+      "brand": "BMW",
+      "model": "BMW i4 eDrive40",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 83.9,
+      "maxChargingSpeedKW": 200,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.18,
+      "rangeKm": 490,
+      "image": "assets/vehicles/bmw_i4.svg"
+    },
+    {
+      "id": "v_ola_s1_pro",
+      "brand": "Ola Electric",
+      "model": "Ola S1 Pro (Gen 2)",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 195,
+      "image": "assets/vehicles/ola_s1.svg"
+    },
+    {
+      "id": "v_ola_s1_air",
+      "brand": "Ola Electric",
+      "model": "Ola S1 Air",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.02,
+      "rangeKm": 151,
+      "image": "assets/vehicles/ola_s1.svg"
+    },
+    {
+      "id": "v_ola_s1_x",
+      "brand": "Ola Electric",
+      "model": "Ola S1 X (4kWh)",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 190,
+      "image": "assets/vehicles/ola_s1.svg"
+    },
+    {
+      "id": "v_ather_450x",
+      "brand": "Ather",
+      "model": "Ather 450X (Gen 3)",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 150,
+      "image": "assets/vehicles/ather_450.svg"
+    },
+    {
+      "id": "v_ather_450_apex",
+      "brand": "Ather",
+      "model": "Ather 450 Apex",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 157,
+      "image": "assets/vehicles/ather_450.svg"
+    },
+    {
+      "id": "v_ather_rizta",
+      "brand": "Ather",
+      "model": "Ather Rizta Z",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 160,
+      "image": "assets/vehicles/ather_450.svg"
+    },
+    {
+      "id": "v_tvs_iqube",
+      "brand": "TVS",
+      "model": "TVS iQube ST",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 145,
+      "image": "assets/vehicles/tvs_iqube.svg"
+    },
+    {
+      "id": "v_tvs_x",
+      "brand": "TVS",
+      "model": "TVS X Performance",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 4.44,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.031,
+      "rangeKm": 140,
+      "image": "assets/vehicles/tvs_iqube.svg"
+    },
+    {
+      "id": "v_bajaj_chetak",
+      "brand": "Bajaj",
+      "model": "Bajaj Chetak Premium",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.2,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 126,
+      "image": "assets/vehicles/bajaj_chetak.svg"
+    },
+    {
+      "id": "v_hero_vida_v2",
+      "brand": "Hero",
+      "model": "Hero Vida V2 Pro",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.94,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 165,
+      "image": "assets/vehicles/hero_vida.svg"
+    },
+    {
+      "id": "v_ampere_nexus",
+      "brand": "Ampere",
+      "model": "Ampere Nexus EX",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 1.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 136,
+      "image": "assets/vehicles/ampere_nexus.svg"
+    },
+    {
+      "id": "v_ampere_magnus",
+      "brand": "Ampere",
+      "model": "Ampere Magnus Grand",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 2.2,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 105,
+      "image": "assets/vehicles/ampere_nexus.svg"
+    },
+    {
+      "id": "v_revolt_rv400",
+      "brand": "Revolt",
+      "model": "Revolt RV400 Electric Bike",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 3.24,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 150,
+      "image": "assets/vehicles/revolt_rv400.svg"
+    },
+    {
+      "id": "v_ultraviolette_f77",
+      "brand": "Ultraviolette",
+      "model": "Ultraviolette F77 Mach 2",
+      "category": "two-wheeler",
+      "batteryCapacityKWh": 10.3,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.032,
+      "rangeKm": 323,
+      "image": "assets/vehicles/ultraviolette_f77.svg"
+    },
+    {
+      "id": "v_tata_nexon",
+      "brand": "Tata",
+      "model": "Tata Nexon EV Long Range",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 40.5,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.125,
+      "rangeKm": 465,
+      "image": "assets/vehicles/tata_nexon.svg"
+    },
+    {
+      "id": "v_tata_punch",
+      "brand": "Tata",
+      "model": "Tata Punch EV Long Range",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 35,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.115,
+      "rangeKm": 421,
+      "image": "assets/vehicles/tata_punch.svg"
+    },
+    {
+      "id": "v_tata_tiago",
+      "brand": "Tata",
+      "model": "Tata Tiago EV Tech Lux",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 24,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.11,
+      "rangeKm": 315,
+      "image": "assets/vehicles/tata_punch.svg"
+    },
+    {
+      "id": "v_tata_tigor",
+      "brand": "Tata",
+      "model": "Tata Tigor EV XZ+",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 26,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.112,
+      "rangeKm": 315,
+      "image": "assets/vehicles/tata_punch.svg"
+    },
+    {
+      "id": "v_mahindra_xuv400",
+      "brand": "Mahindra",
+      "model": "Mahindra XUV400 Pro EL",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 39.4,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.13,
+      "rangeKm": 456,
+      "image": "assets/vehicles/mahindra_xuv400.svg"
+    },
+    {
+      "id": "v_mahindra_be6",
+      "brand": "Mahindra",
+      "model": "Mahindra BE 6e",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 79,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.145,
+      "rangeKm": 682,
+      "image": "assets/vehicles/mahindra_xuv400.svg"
+    },
+    {
+      "id": "v_mahindra_xev9e",
+      "brand": "Mahindra",
+      "model": "Mahindra XEV 9e",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 79,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.15,
+      "rangeKm": 656,
+      "image": "assets/vehicles/mahindra_xuv400.svg"
+    },
+    {
+      "id": "v_mg_comet",
+      "brand": "MG",
+      "model": "MG Comet EV Fast Charge",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 17.3,
+      "maxChargingSpeedKW": 7.4,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.095,
+      "rangeKm": 230,
+      "image": "assets/vehicles/mg_comet.svg"
+    },
+    {
+      "id": "v_mg_zs",
+      "brand": "MG",
+      "model": "MG ZS EV Exclusive Plus",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 50.3,
+      "maxChargingSpeedKW": 60,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.138,
+      "rangeKm": 461,
+      "image": "assets/vehicles/tata_nexon.svg"
+    },
+    {
+      "id": "v_mg_windsor",
+      "brand": "MG",
+      "model": "MG Windsor EV Essence",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 38,
+      "maxChargingSpeedKW": 45,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.128,
+      "rangeKm": 331,
+      "image": "assets/vehicles/tata_nexon.svg"
+    },
+    {
+      "id": "v_hyundai_kona",
+      "brand": "Hyundai",
+      "model": "Hyundai Kona Electric Premium",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 39.2,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.12,
+      "rangeKm": 452,
+      "image": "assets/vehicles/hyundai_ioniq5.svg"
+    },
+    {
+      "id": "v_hyundai_ioniq5",
+      "brand": "Hyundai",
+      "model": "Hyundai IONIQ 5 RWD",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 72.6,
+      "maxChargingSpeedKW": 230,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.145,
+      "rangeKm": 631,
+      "image": "assets/vehicles/hyundai_ioniq5.svg"
+    },
+    {
+      "id": "v_byd_atto3",
+      "brand": "BYD",
+      "model": "BYD Atto 3 Superior Extended",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 60.48,
+      "maxChargingSpeedKW": 80,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.14,
+      "rangeKm": 521,
+      "image": "assets/vehicles/byd_seal.svg"
+    },
+    {
+      "id": "v_byd_seal",
+      "brand": "BYD",
+      "model": "BYD Seal Premium Sedan",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 82.56,
+      "maxChargingSpeedKW": 150,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.155,
+      "rangeKm": 650,
+      "image": "assets/vehicles/byd_seal.svg"
+    },
+    {
+      "id": "v_byd_emax7",
+      "brand": "BYD",
+      "model": "BYD eMAX 7 Superior MPV",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 71.8,
+      "maxChargingSpeedKW": 115,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.16,
+      "rangeKm": 530,
+      "image": "assets/vehicles/byd_seal.svg"
+    },
+    {
+      "id": "v_kia_ev6",
+      "brand": "Kia",
+      "model": "Kia EV6 GT-Line AWD",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 77.4,
+      "maxChargingSpeedKW": 240,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.148,
+      "rangeKm": 708,
+      "image": "assets/vehicles/hyundai_ioniq5.svg"
+    },
+    {
+      "id": "v_kia_ev9",
+      "brand": "Kia",
+      "model": "Kia EV9 GT-Line AWD",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 99.8,
+      "maxChargingSpeedKW": 240,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.21,
+      "rangeKm": 561,
+      "image": "assets/vehicles/hyundai_ioniq5.svg"
+    },
+    {
+      "id": "v_citroen_ec3",
+      "brand": "Citroen",
+      "model": "Citroen eC3 Shine",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 29.2,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.115,
+      "rangeKm": 320,
+      "image": "assets/vehicles/tata_punch.svg"
+    },
+    {
+      "id": "v_bmw_ix1",
+      "brand": "BMW",
+      "model": "BMW iX1 xDrive30",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 66.5,
+      "maxChargingSpeedKW": 130,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.17,
+      "rangeKm": 440,
+      "image": "assets/vehicles/bmw_i4.svg"
+    },
+    {
+      "id": "v_mercedes_eqb",
+      "brand": "Mercedes-Benz",
+      "model": "Mercedes-Benz EQB 350",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 70.5,
+      "maxChargingSpeedKW": 100,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.185,
+      "rangeKm": 423,
+      "image": "assets/vehicles/mercedes_eqs.svg"
+    },
+    {
+      "id": "v_mercedes_eqs",
+      "brand": "Mercedes-Benz",
+      "model": "Mercedes-Benz EQS 580 4MATIC",
+      "category": "four-wheeler",
+      "batteryCapacityKWh": 107.8,
+      "maxChargingSpeedKW": 200,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.19,
+      "rangeKm": 857,
+      "image": "assets/vehicles/mercedes_eqs.svg"
+    },
+    {
+      "id": "scooter_ola_s1_x_4kwh",
+      "brand": "Ola Electric",
+      "model": "Ola S1 X (4 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 190,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_ola_s1_x_3kwh",
+      "brand": "Ola Electric",
+      "model": "Ola S1 X (3 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 143,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_ola_s1_x_2kwh",
+      "brand": "Ola Electric",
+      "model": "Ola S1 X (2 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2,
+      "maxChargingSpeedKW": 2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.021,
+      "rangeKm": 95,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_ather_450x_37",
+      "brand": "Ather",
+      "model": "Ather 450X (3.7 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 150,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ather_450x_29",
+      "brand": "Ather",
+      "model": "Ather 450X (2.9 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.9,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.026,
+      "rangeKm": 111,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ather_450s",
+      "brand": "Ather",
+      "model": "Ather 450S",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.9,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 115,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ather_rizta_z_37",
+      "brand": "Ather",
+      "model": "Ather Rizta Z (3.7 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 160,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ather_rizta_z_29",
+      "brand": "Ather",
+      "model": "Ather Rizta Z (2.9 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.9,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 123,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ather_rizta_s_29",
+      "brand": "Ather",
+      "model": "Ather Rizta S (2.9 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.9,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 123,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_tvs_iqube_st_51",
+      "brand": "TVS",
+      "model": "TVS iQube ST (5.1 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 5.1,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.034,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_tvs_iqube_st_34",
+      "brand": "TVS",
+      "model": "TVS iQube ST (3.4 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.034,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_tvs_iqube_s_34",
+      "brand": "TVS",
+      "model": "TVS iQube S (3.4 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.034,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_tvs_iqube_22",
+      "brand": "TVS",
+      "model": "TVS iQube (2.2 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.2,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.029,
+      "rangeKm": 75,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bajaj_chetak_3201",
+      "brand": "Bajaj",
+      "model": "Bajaj Chetak 3201 Special Edition",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.2,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 136,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bajaj_chetak_urbane",
+      "brand": "Bajaj",
+      "model": "Bajaj Chetak Urbane",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.88,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 113,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bajaj_chetak_2901",
+      "brand": "Bajaj",
+      "model": "Bajaj Chetak 2901",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.88,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 123,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_hero_vida_v1_pro",
+      "brand": "Hero",
+      "model": "Hero Vida V1 Pro",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.94,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 165,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_hero_vida_v1_plus",
+      "brand": "Hero",
+      "model": "Hero Vida V1 Plus",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.44,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 143,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_hero_vida_v2_lite",
+      "brand": "Hero",
+      "model": "Hero Vida V2 Lite",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.2,
+      "maxChargingSpeedKW": 2,
+      "preferredConnector": "Ather Grid / LEVC",
+      "compatibleConnectors": [
+        "Ather Grid / LEVC",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 94,
+      "powerCategory": "DC Fast / AC Normal"
+    },
+    {
+      "id": "scooter_ampere_nexus_st",
+      "brand": "Ampere",
+      "model": "Ampere Nexus ST",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 1.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 136,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_ampere_magnus_ex",
+      "brand": "Ampere",
+      "model": "Ampere Magnus EX",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.29,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.019,
+      "rangeKm": 121,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_ampere_primus",
+      "brand": "Ampere",
+      "model": "Ampere Primus",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.028,
+      "rangeKm": 107,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_simple_one",
+      "brand": "Simple Energy",
+      "model": "Simple One (5.0 kWh)",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 5,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 212,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_simple_dot_one",
+      "brand": "Simple Energy",
+      "model": "Simple Dot One",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.7,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 151,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_river_indie",
+      "brand": "River",
+      "model": "River Indie SUV of Scooters",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.033,
+      "rangeKm": 120,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bounce_infinity_e1_plus",
+      "brand": "Bounce",
+      "model": "Bounce Infinity E1+",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 1.9,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 85,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bounce_infinity_e1",
+      "brand": "Bounce",
+      "model": "Bounce Infinity E1",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.5,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_okinawa_praisepro",
+      "brand": "Okinawa",
+      "model": "Okinawa PraisePro",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.08,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 88,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_okinawa_ipraise_plus",
+      "brand": "Okinawa",
+      "model": "Okinawa iPraise+",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.3,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 137,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_okinawa_okhi90",
+      "brand": "Okinawa",
+      "model": "Okinawa Okhi-90",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.6,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 160,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_hero_electric_optima_cx5",
+      "brand": "Hero Electric",
+      "model": "Hero Electric Optima CX 5.0",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 135,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_hero_electric_optima_cx2",
+      "brand": "Hero Electric",
+      "model": "Hero Electric Optima CX 2.0",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 89,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_hero_electric_photon",
+      "brand": "Hero Electric",
+      "model": "Hero Electric Photon LP",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.87,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.032,
+      "rangeKm": 90,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bgauss_c12i_ex",
+      "brand": "BGauss",
+      "model": "BGauss C12i EX",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 85,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bgauss_c12i_max",
+      "brand": "BGauss",
+      "model": "BGauss C12i MAX",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.2,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 135,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_bgauss_ruv_350_pro",
+      "brand": "BGauss",
+      "model": "BGauss RUV 350 Pro",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 120,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_kinetic_green_flex",
+      "brand": "Kinetic Green",
+      "model": "Kinetic Green Flex",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.1,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.026,
+      "rangeKm": 120,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_kinetic_green_zulu",
+      "brand": "Kinetic Green",
+      "model": "Kinetic Green Zulu",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.27,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 104,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_quantum_plasma",
+      "brand": "Quantum",
+      "model": "Quantum Plasma",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 2.8,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "scooter_pure_ev_epluto_7g",
+      "brand": "Pure EV",
+      "model": "Pure EV EPluto 7G Max",
+      "category": "Electric Scooter",
+      "batteryCapacityKWh": 3.5,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.023,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_revolt_rv400_brz",
+      "brand": "Revolt",
+      "model": "Revolt RV400 BRZ",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 3.24,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_revolt_rv1",
+      "brand": "Revolt",
+      "model": "Revolt RV1",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 2.2,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_revolt_rv1_plus",
+      "brand": "Revolt",
+      "model": "Revolt RV1+",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 3.24,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.02,
+      "rangeKm": 160,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_ultraviolette_f77_recon",
+      "brand": "Ultraviolette",
+      "model": "Ultraviolette F77 Mach 2 Recon",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 10.3,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.032,
+      "rangeKm": 323,
+      "powerCategory": "AC Fast / Boost"
+    },
+    {
+      "id": "bike_ultraviolette_f77_standard",
+      "brand": "Ultraviolette",
+      "model": "Ultraviolette F77 Mach 2 Standard",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 7.1,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.034,
+      "rangeKm": 211,
+      "powerCategory": "AC Fast / Boost"
+    },
+    {
+      "id": "bike_ultraviolette_f99",
+      "brand": "Ultraviolette",
+      "model": "Ultraviolette F99 Factory Racing",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 10.3,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "Type 2",
+      "compatibleConnectors": [
+        "Type 2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.041,
+      "rangeKm": 250,
+      "powerCategory": "AC Fast / Boost"
+    },
+    {
+      "id": "bike_tork_kratos_r",
+      "brand": "Tork Motors",
+      "model": "Tork Kratos R",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.022,
+      "rangeKm": 180,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_tork_kratos_urban",
+      "brand": "Tork Motors",
+      "model": "Tork Kratos Urban",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.04,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_matter_aera_5000_plus",
+      "brand": "Matter",
+      "model": "Matter AERA 5000+",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 5,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.04,
+      "rangeKm": 125,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_matter_aera_5000",
+      "brand": "Matter",
+      "model": "Matter AERA 5000",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 5,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.04,
+      "rangeKm": 125,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_oben_rorr",
+      "brand": "Oben Electric",
+      "model": "Oben Rorr",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4.4,
+      "maxChargingSpeedKW": 2.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 187,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_oben_rorr_ez",
+      "brand": "Oben Electric",
+      "model": "Oben Rorr EZ",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 3.4,
+      "maxChargingSpeedKW": 1.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.024,
+      "rangeKm": 140,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_hop_oxo",
+      "brand": "Hop Electric",
+      "model": "Hop OXO",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 3.75,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.025,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_komaki_ranger",
+      "brand": "Komaki",
+      "model": "Komaki Ranger Cruiser",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.02,
+      "rangeKm": 200,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_komaki_mx3",
+      "brand": "Komaki",
+      "model": "Komaki MX3",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 2.5,
+      "maxChargingSpeedKW": 1,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.028,
+      "rangeKm": 90,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_kabira_km3000",
+      "brand": "Kabira Mobility",
+      "model": "Kabira KM3000",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.033,
+      "rangeKm": 120,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_kabira_km4000",
+      "brand": "Kabira Mobility",
+      "model": "Kabira KM4000",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 4.4,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.029,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_pure_ev_ecodryft_350",
+      "brand": "Pure EV",
+      "model": "Pure EV EcoDryft 350",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 3.5,
+      "maxChargingSpeedKW": 1.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.02,
+      "rangeKm": 171,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_joy_beast",
+      "brand": "Joy e-bike",
+      "model": "Joy e-bike Beast",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 5,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.045,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "bike_joy_thunderbolt",
+      "brand": "Joy e-bike",
+      "model": "Joy e-bike Thunderbolt",
+      "category": "Electric Bike",
+      "batteryCapacityKWh": 5.5,
+      "maxChargingSpeedKW": 1.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.05,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_mahindra_treo",
+      "brand": "Mahindra",
+      "model": "Mahindra Treo Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 7.37,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.057,
+      "rangeKm": 130,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_mahindra_treo_plus",
+      "brand": "Mahindra",
+      "model": "Mahindra Treo Plus",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 10.24,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.068,
+      "rangeKm": 150,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_mahindra_treo_zor",
+      "brand": "Mahindra",
+      "model": "Mahindra Treo Zor Delivery",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 7.37,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.059,
+      "rangeKm": 125,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_mahindra_zor_grand",
+      "brand": "Mahindra",
+      "model": "Mahindra Zor Grand Cargo",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 10.24,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.102,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_mahindra_e_alfa_mini",
+      "brand": "Mahindra",
+      "model": "Mahindra e-Alfa Mini",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 1.5,
+      "maxChargingSpeedKW": 0.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.018,
+      "rangeKm": 85,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_bajaj_re_etec_90",
+      "brand": "Bajaj",
+      "model": "Bajaj RE E-Tec 9.0 Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 8.9,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.05,
+      "rangeKm": 178,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_bajaj_maxima_xl_cargo",
+      "brand": "Bajaj",
+      "model": "Bajaj Maxima XL Cargo E-Tec",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 11.8,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.064,
+      "rangeKm": 183,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_piaggio_ape_ecity_fx",
+      "brand": "Piaggio",
+      "model": "Piaggio Ape E-City FX",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 7.5,
+      "maxChargingSpeedKW": 2.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.068,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_piaggio_ape_ecity_fx_max",
+      "brand": "Piaggio",
+      "model": "Piaggio Ape E-City FX Max",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 8,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.055,
+      "rangeKm": 145,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_piaggio_ape_extra_fx",
+      "brand": "Piaggio",
+      "model": "Piaggio Ape E-Xtra FX Cargo",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 9.5,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.095,
+      "rangeKm": 100,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_piaggio_ape_extra_fx_max",
+      "brand": "Piaggio",
+      "model": "Piaggio Ape E-Xtra FX Max",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 10,
+      "maxChargingSpeedKW": 2.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.087,
+      "rangeKm": 115,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_tvs_king_ev_max",
+      "brand": "TVS",
+      "model": "TVS King EV Max Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 9,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.064,
+      "rangeKm": 140,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_euler_hiload_ev",
+      "brand": "Euler",
+      "model": "Euler HiLoad EV",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 12.4,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.082,
+      "rangeKm": 151,
+      "powerCategory": "AC Normal / DC Fast"
+    },
+    {
+      "id": "3w_euler_hiload_ev_2024",
+      "brand": "Euler",
+      "model": "Euler HiLoad EV 2024",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 13,
+      "maxChargingSpeedKW": 3.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.076,
+      "rangeKm": 170,
+      "powerCategory": "AC Normal / DC Fast"
+    },
+    {
+      "id": "3w_altigreen_neev_high_deck",
+      "brand": "Altigreen",
+      "model": "Altigreen neEV High Deck",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 11,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.073,
+      "rangeKm": 151,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_altigreen_neev_low_deck",
+      "brand": "Altigreen",
+      "model": "Altigreen neEV Low Deck",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 11,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.073,
+      "rangeKm": 151,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_altigreen_neev_tez",
+      "brand": "Altigreen",
+      "model": "Altigreen neEV Tez (Rapid Charge)",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 8.2,
+      "maxChargingSpeedKW": 4.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.084,
+      "rangeKm": 98,
+      "powerCategory": "AC Fast / Normal"
+    },
+    {
+      "id": "3w_montra_electric_super_auto",
+      "brand": "Montra Electric",
+      "model": "Montra Electric Super Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 7.7,
+      "maxChargingSpeedKW": 2.5,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.048,
+      "rangeKm": 160,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_omega_seiki_stream",
+      "brand": "Omega Seiki",
+      "model": "Omega Seiki Stream Passenger Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 8.5,
+      "maxChargingSpeedKW": 2.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.077,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_omega_seiki_rage_plus",
+      "brand": "Omega Seiki",
+      "model": "Omega Seiki Rage+ Rapid Cargo",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 10.8,
+      "maxChargingSpeedKW": 3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.09,
+      "rangeKm": 120,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_kinetic_green_safar_smart",
+      "brand": "Kinetic Green",
+      "model": "Kinetic Green Safar Smart",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 1.5,
+      "maxChargingSpeedKW": 0.8,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.019,
+      "rangeKm": 80,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "3w_atul_mobili",
+      "brand": "Atul Auto",
+      "model": "Atul Mobili Passenger Auto",
+      "category": "Electric Three-Wheeler",
+      "batteryCapacityKWh": 7.5,
+      "maxChargingSpeedKW": 2.2,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.068,
+      "rangeKm": 110,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "car_tata_nexon_ev_mr",
+      "brand": "Tata",
+      "model": "Tata Nexon EV Medium Range",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 30,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.12,
+      "rangeKm": 325,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_nexon_ev_45",
+      "brand": "Tata",
+      "model": "Tata Nexon EV 45 Red Dark",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 45,
+      "maxChargingSpeedKW": 60,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.122,
+      "rangeKm": 489,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_punch_ev_std",
+      "brand": "Tata",
+      "model": "Tata Punch EV Standard",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 25,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.11,
+      "rangeKm": 315,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_tiago_ev_lr",
+      "brand": "Tata",
+      "model": "Tata Tiago EV Long Range",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 24,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.11,
+      "rangeKm": 315,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_tiago_ev_mr",
+      "brand": "Tata",
+      "model": "Tata Tiago EV Medium Range",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 19.2,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.105,
+      "rangeKm": 250,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_curvv_ev_55",
+      "brand": "Tata",
+      "model": "Tata Curvv EV 55 Empowered",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 55,
+      "maxChargingSpeedKW": 70,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.13,
+      "rangeKm": 585,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_tata_curvv_ev_45",
+      "brand": "Tata",
+      "model": "Tata Curvv EV 45 Creative",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 45,
+      "maxChargingSpeedKW": 70,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.125,
+      "rangeKm": 502,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_mahindra_xuv400_ec",
+      "brand": "Mahindra",
+      "model": "Mahindra XUV400 Pro EC",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 34.5,
+      "maxChargingSpeedKW": 50,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.132,
+      "rangeKm": 359,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_mahindra_be_6e_79",
+      "brand": "Mahindra",
+      "model": "Mahindra BE 6e (79 kWh)",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 79,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.145,
+      "rangeKm": 682,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_mahindra_be_6e_59",
+      "brand": "Mahindra",
+      "model": "Mahindra BE 6e (59 kWh)",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 59,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.142,
+      "rangeKm": 550,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_mahindra_xev_9e_79",
+      "brand": "Mahindra",
+      "model": "Mahindra XEV 9e (79 kWh)",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 79,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.15,
+      "rangeKm": 656,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_mahindra_xev_9e_59",
+      "brand": "Mahindra",
+      "model": "Mahindra XEV 9e (59 kWh)",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 59,
+      "maxChargingSpeedKW": 175,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.146,
+      "rangeKm": 535,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_mg_zs_ev_exec",
+      "brand": "MG",
+      "model": "MG ZS EV Executive",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 50.3,
+      "maxChargingSpeedKW": 60,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.138,
+      "rangeKm": 461,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_mg_windsor_ev_excite",
+      "brand": "MG",
+      "model": "MG Windsor EV Excite",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 38,
+      "maxChargingSpeedKW": 45,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.128,
+      "rangeKm": 331,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_hyundai_creta_ev",
+      "brand": "Hyundai",
+      "model": "Hyundai Creta Electric",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 45,
+      "maxChargingSpeedKW": 60,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.13,
+      "rangeKm": 450,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_byd_atto_3_dynamic",
+      "brand": "BYD",
+      "model": "BYD Atto 3 Dynamic",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 49.92,
+      "maxChargingSpeedKW": 70,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.138,
+      "rangeKm": 468,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_byd_seal_perf",
+      "brand": "BYD",
+      "model": "BYD Seal Performance AWD",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 82.56,
+      "maxChargingSpeedKW": 150,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.165,
+      "rangeKm": 580,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_byd_seal_prem",
+      "brand": "BYD",
+      "model": "BYD Seal Premium RWD",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 82.56,
+      "maxChargingSpeedKW": 150,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.155,
+      "rangeKm": 650,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_byd_seal_dyn",
+      "brand": "BYD",
+      "model": "BYD Seal Dynamic",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 61.44,
+      "maxChargingSpeedKW": 110,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.145,
+      "rangeKm": 510,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_byd_emax_7_sup",
+      "brand": "BYD",
+      "model": "BYD eMAX 7 Superior",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 71.8,
+      "maxChargingSpeedKW": 115,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.16,
+      "rangeKm": 530,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_byd_emax_7_prem",
+      "brand": "BYD",
+      "model": "BYD eMAX 7 Premium",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 55.4,
+      "maxChargingSpeedKW": 89,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.155,
+      "rangeKm": 420,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_kia_ev6_rwd",
+      "brand": "Kia",
+      "model": "Kia EV6 GT-Line RWD",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 77.4,
+      "maxChargingSpeedKW": 240,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.142,
+      "rangeKm": 708,
+      "powerCategory": "Hyper-Fast DC"
+    },
+    {
+      "id": "car_citroen_ec3_feel",
+      "brand": "Citroen",
+      "model": "Citroen eC3 Feel",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 29.2,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.115,
+      "rangeKm": 320,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "car_bmw_ix_50",
+      "brand": "BMW",
+      "model": "BMW iX xDrive50",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 111.5,
+      "maxChargingSpeedKW": 195,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.198,
+      "rangeKm": 630,
+      "powerCategory": "Hyper-Fast DC"
+    },
+    {
+      "id": "car_bmw_i7",
+      "brand": "BMW",
+      "model": "BMW i7 xDrive60",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 101.7,
+      "maxChargingSpeedKW": 195,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.196,
+      "rangeKm": 625,
+      "powerCategory": "Hyper-Fast DC"
+    },
+    {
+      "id": "car_mercedes_eqe_500",
+      "brand": "Mercedes-Benz",
+      "model": "Mercedes-Benz EQE 500 4MATIC",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 90.6,
+      "maxChargingSpeedKW": 170,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.192,
+      "rangeKm": 521,
+      "powerCategory": "Ultra-Fast DC"
+    },
+    {
+      "id": "car_tesla_model_y_lr",
+      "brand": "Tesla",
+      "model": "Tesla Model Y Long Range",
+      "category": "Electric Car",
+      "batteryCapacityKWh": 75,
+      "maxChargingSpeedKW": 250,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.158,
+      "rangeKm": 507,
+      "powerCategory": "Hyper-Fast DC"
+    },
+    {
+      "id": "cv_tata_ace_ev",
+      "brand": "Tata",
+      "model": "Tata Ace EV Mini Truck",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 21.3,
+      "maxChargingSpeedKW": 11,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.138,
+      "rangeKm": 154,
+      "powerCategory": "Fast DC / AC Normal"
+    },
+    {
+      "id": "cv_tata_ace_ev_1000",
+      "brand": "Tata",
+      "model": "Tata Ace EV 1000 Payload",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 21.3,
+      "maxChargingSpeedKW": 11,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.132,
+      "rangeKm": 161,
+      "powerCategory": "Fast DC / AC Normal"
+    },
+    {
+      "id": "cv_tata_intra_ev",
+      "brand": "Tata",
+      "model": "Tata Intra EV Commercial",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 35,
+      "maxChargingSpeedKW": 30,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2"
+      ],
+      "efficiencyKWhPerKm": 0.175,
+      "rangeKm": 200,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "cv_mahindra_e_supro",
+      "brand": "Mahindra",
+      "model": "Mahindra e-Supro Cargo",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 14,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.122,
+      "rangeKm": 115,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "cv_ashok_leyland_iev3",
+      "brand": "Ashok Leyland",
+      "model": "Ashok Leyland IeV 3",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 20,
+      "maxChargingSpeedKW": 15,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.166,
+      "rangeKm": 120,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "cv_ashok_leyland_iev4",
+      "brand": "Ashok Leyland",
+      "model": "Ashok Leyland IeV 4",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 32.2,
+      "maxChargingSpeedKW": 22,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2"
+      ],
+      "efficiencyKWhPerKm": 0.201,
+      "rangeKm": 160,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "cv_switch_iev4",
+      "brand": "Switch Mobility",
+      "model": "Switch Mobility IeV4 Truck",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 32.2,
+      "maxChargingSpeedKW": 22,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2"
+      ],
+      "efficiencyKWhPerKm": 0.201,
+      "rangeKm": 160,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "cv_euler_storm_200",
+      "brand": "Euler",
+      "model": "Euler Storm EV LongRange 200",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 30,
+      "maxChargingSpeedKW": 25,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.15,
+      "rangeKm": 200,
+      "powerCategory": "Fast DC"
+    },
+    {
+      "id": "cv_pmv_eas_e",
+      "brand": "PMV",
+      "model": "PMV EaS-E Micro Urban EV",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 10,
+      "maxChargingSpeedKW": 3.3,
+      "preferredConnector": "16A 3-Pin Socket",
+      "compatibleConnectors": [
+        "16A 3-Pin Socket"
+      ],
+      "efficiencyKWhPerKm": 0.062,
+      "rangeKm": 160,
+      "powerCategory": "AC Normal"
+    },
+    {
+      "id": "cv_byd_t3",
+      "brand": "BYD",
+      "model": "BYD T3 Commercial Van",
+      "category": "Electric Commercial Vehicle",
+      "batteryCapacityKWh": 44.9,
+      "maxChargingSpeedKW": 40,
+      "preferredConnector": "CCS2",
+      "compatibleConnectors": [
+        "CCS2",
+        "Type 2"
+      ],
+      "efficiencyKWhPerKm": 0.15,
+      "rangeKm": 300,
+      "powerCategory": "Fast DC"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK-304175",
+      "userId": "usr_1793371103332",
+      "userName": "pradeep m",
+      "userEmail": "pradeep@gmail.com",
+      "stationId": "cbe_st_2",
+      "stationName": "EcoCharge Rapid (Station B)",
+      "stationLocation": "Avinashi Road, Peelamedu",
+      "stationCoordinates": {
+        "lat": 11.026,
+        "lng": 77.005
+      },
+      "slot": "Slot 1",
+      "connectorType": "CCS2",
+      "powerKW": 180,
+      "date": "2026-10-30",
+      "timeSlot": "09:00 AM - 10:00 AM",
+      "durationMinutes": 45,
+      "batteryAtBooking": 35,
+      "targetBattery": 85,
+      "estimatedKWh": 20.3,
+      "totalEstimatedPrice": 446.6,
+      "status": "Confirmed",
+      "createdAt": "2026-10-30T14:44:34.860Z",
+      "qrToken": "EV-CBE_ST_2-BK-304175-MVV32M5M"
+    },
+    {
+      "id": "BK-829104",
+      "userId": "usr_demo",
+      "userName": "Alex Mercer",
+      "stationId": "st_1",
+      "stationName": "VoltNex Supercharge Hub",
+      "stationLocation": "Tech Boulevard & 4th Avenue",
+      "slot": "Slot 1 (CCS2 - 180kW)",
+      "connectorType": "CCS2",
+      "powerKW": 180,
+      "date": "2026-10-05",
+      "timeSlot": "11:00 AM - 11:45 AM",
+      "batteryAtBooking": 24,
+      "targetBattery": 85,
+      "estimatedKWh": 47.6,
+      "totalEstimatedPrice": 1106.39,
+      "status": "Confirmed",
+      "createdAt": "2026-10-05T08:30:00Z",
+      "qrToken": "EV-ST1-BK829104-VALID"
+    },
+    {
+      "id": "BK-716492",
+      "userId": "usr_demo",
+      "userName": "Alex Mercer",
+      "stationId": "st_2",
+      "stationName": "EcoCharge Rapid Station",
+      "stationLocation": "Greenway Retail Park",
+      "slot": "Slot 3 (CCS2 - 60kW)",
+      "connectorType": "CCS2",
+      "powerKW": 60,
+      "date": "2026-10-02",
+      "timeSlot": "04:30 PM - 05:30 PM",
+      "batteryAtBooking": 35,
+      "targetBattery": 80,
+      "estimatedKWh": 35.1,
+      "totalEstimatedPrice": 698.86,
+      "status": "Completed",
+      "createdAt": "2026-10-02T16:00:00Z",
+      "qrToken": "EV-ST2-BK716492-VALID"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_1001",
+      "stationId": "st_1",
+      "userId": "usr_admin",
+      "userName": "System Administrator",
+      "bookingId": "BK-REF-101",
+      "rating": 5,
+      "comment": "Outstanding 180kW charging speed! The EV driver lounge and high-speed Wi-Fi made the 30-minute charging break enjoyable.",
+      "createdAt": "2026-09-28T14:20:00Z"
+    },
+    {
+      "id": "rev_1002",
+      "stationId": "st_1",
+      "userId": "usr_community_1",
+      "userName": "Kavita Rao",
+      "bookingId": "BK-REF-102",
+      "rating": 5,
+      "comment": "Reliable CCS2 connectors with zero queuing. CCTV and well-lit parking bay provide high safety at night.",
+      "createdAt": "2026-10-01T19:45:00Z"
+    },
+    {
+      "id": "rev_1003",
+      "stationId": "st_2",
+      "userId": "usr_community_2",
+      "userName": "Rohan Verma",
+      "bookingId": "BK-REF-103",
+      "rating": 4,
+      "comment": "Convenient location near the Metro terminal. Fast DC charger worked smoothly, though cafe was crowded.",
+      "createdAt": "2026-09-30T11:15:00Z"
+    },
+    {
+      "id": "rev_1004",
+      "stationId": "st_3",
+      "userId": "usr_community_3",
+      "userName": "Priya Sharma",
+      "bookingId": "BK-REF-104",
+      "rating": 5,
+      "comment": "Hyper-fast 240kW output! Charged from 20% to 80% in barely 18 minutes on the Airport Expressway.",
+      "createdAt": "2026-10-03T08:30:00Z"
+    },
+    {
+      "id": "rev_1005",
+      "stationId": "st_5",
+      "userId": "usr_community_4",
+      "userName": "Anand Nair",
+      "bookingId": "BK-REF-105",
+      "rating": 5,
+      "comment": "100% solar powered green charging at a very reasonable tariff. Great shaded canopy area.",
+      "createdAt": "2026-10-04T16:10:00Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep_1793371554335",
+      "stationId": "cbe_st_2",
+      "stationName": "EcoCharge Rapid (Station B)",
+      "stationLocation": "Avinashi Road, Peelamedu",
+      "userId": "usr_1793371103332",
+      "userName": "pradeep m",
+      "userEmail": "pradeep@gmail.com",
+      "slot": "Slot 1",
+      "issueType": "Hardware Fault",
+      "description": "very bad condition",
+      "severity": "Medium",
+      "status": "Pending",
+      "createdAt": "2026-10-30T14:45:54.336Z"
+    },
+    {
+      "id": "rep_103",
+      "stationId": "st_3",
+      "stationName": "AeroVolt High-Power Plaza",
+      "userId": "usr_community_3",
+      "userName": "Priya Sharma",
+      "userEmail": "priya@example.com",
+      "issueType": "Power Outage",
+      "slot": "Slot 7",
+      "description": "CHAdeMO bay 7 tripped during charging session, reported sudden voltage drop.",
+      "severity": "High",
+      "status": "Resolved",
+      "createdAt": "2026-10-21T09:05:00Z",
+      "resolvedAt": "2026-10-29T11:28:24.308Z"
+    },
+    {
+      "id": "rep_102",
+      "stationId": "st_4",
+      "stationName": "Zenith City Center EV Port",
+      "userId": "usr_community_2",
+      "userName": "Rohan Verma",
+      "userEmail": "rohan@example.com",
+      "issueType": "Hardware Damage",
+      "slot": "Slot 2",
+      "description": "Display screen on charger unit 2 is flickering and unreadable in direct light.",
+      "severity": "Low",
+      "status": "Resolved",
+      "createdAt": "2026-10-19T14:30:00Z",
+      "resolvedAt": "2026-10-29T11:28:23.705Z"
+    },
+    {
+      "id": "rep_101",
+      "stationId": "st_1",
+      "stationName": "VoltNex Supercharge Hub",
+      "userId": "usr_demo",
+      "userName": "Alex Mercer",
+      "userEmail": "alex@example.com",
+      "issueType": "Faulty Connector",
+      "slot": "Slot 3",
+      "description": "CCS2 Cable on Slot 3 latch is loose and fails to lock onto vehicle port securely.",
+      "severity": "Medium",
+      "status": "Resolved",
+      "createdAt": "2026-10-18T10:15:00Z",
+      "resolvedAt": "2026-10-29T11:28:25.300Z"
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt_1",
+      "name": "Bengaluru Tech Corridor Express",
+      "originCity": "Bengaluru (Downtown)",
+      "destinationCity": "Bengaluru (Airport Expressway)",
+      "distanceKm": 34.5,
+      "supportedStations": [
+        "st_1",
+        "st_2",
+        "st_3"
+      ],
+      "routeCoordinates": [
+        {
+          "lat": 12.9716,
+          "lng": 77.5946,
+          "label": "Downtown Hub"
+        },
+        {
+          "lat": 12.985,
+          "lng": 77.605,
+          "label": "Greenway Retail Park"
+        },
+        {
+          "lat": 13.035,
+          "lng": 77.62,
+          "label": "AeroVolt Plaza"
+        }
+      ],
+      "recommendedVehicleTypes": [
+        "All EV Models (CCS2, Type 2, CHAdeMO)"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "rt_2",
+      "name": "Bengaluru - Coimbatore EV Highway Corridor",
+      "originCity": "Bengaluru",
+      "destinationCity": "Coimbatore",
+      "distanceKm": 235,
+      "supportedStations": [
+        "st_1",
+        "st_5",
+        "cbe_st_1",
+        "cbe_st_2"
+      ],
+      "routeCoordinates": [
+        {
+          "lat": 12.9716,
+          "lng": 77.5946,
+          "label": "Bengaluru Start"
+        },
+        {
+          "lat": 12.92,
+          "lng": 77.61,
+          "label": "South Renewable Hub"
+        },
+        {
+          "lat": 11.018,
+          "lng": 76.964,
+          "label": "Coimbatore Gandhipuram"
+        },
+        {
+          "lat": 11.026,
+          "lng": 77.005,
+          "label": "Coimbatore Peelamedu"
+        }
+      ],
+      "recommendedVehicleTypes": [
+        "Long Range EVs (>200 km range)"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "rt_3",
+      "name": "Coimbatore Smart City Ring Route",
+      "originCity": "Coimbatore Central",
+      "destinationCity": "Saravanampatti IT Park",
+      "distanceKm": 18.2,
+      "supportedStations": [
+        "cbe_st_1",
+        "cbe_st_2",
+        "cbe_st_3",
+        "cbe_st_4"
+      ],
+      "routeCoordinates": [
+        {
+          "lat": 11.018,
+          "lng": 76.964,
+          "label": "Gandhipuram Central"
+        },
+        {
+          "lat": 11.026,
+          "lng": 77.005,
+          "label": "Peelamedu Avinashi"
+        },
+        {
+          "lat": 11.08,
+          "lng": 76.995,
+          "label": "Saravanampatti IT Hub"
+        }
+      ],
+      "recommendedVehicleTypes": [
+        "City Commuters & Commercial Fleets"
+      ],
+      "status": "Active"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_admin_1793371554339",
+      "userId": "usr_admin",
+      "type": "station_issue",
+      "title": "Fault Alert: EcoCharge Rapid (Station B) (Medium)",
+      "message": "pradeep m reported [Hardware Fault]: very bad condition",
+      "timestamp": "2026-10-30T14:45:54.339Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793371474863",
+      "userId": "usr_1793371103332",
+      "type": "booking_confirmed",
+      "title": "Reservation Confirmed: BK-304175",
+      "message": "Your bay Slot 1 at EcoCharge Rapid (Station B) is confirmed for 2026-10-30 (09:00 AM - 10:00 AM).",
+      "timestamp": "2026-10-30T14:44:34.863Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793371103333",
+      "userId": "usr_1793371103332",
+      "type": "account_created",
+      "title": "Welcome to VoltNex EV Hub!",
+      "message": "Welcome, pradeep m! Your EV driver profile has been created with vehicle specifications configured.",
+      "timestamp": "2026-10-30T14:38:23.333Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273305303",
+      "userId": "usr_demo",
+      "type": "report_updated",
+      "title": "Issue Report Resolved: VoltNex Supercharge Hub",
+      "message": "Your report regarding \"Faulty Connector\" at VoltNex Supercharge Hub is now Resolved.",
+      "timestamp": "2026-10-29T11:28:25.303Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273304311",
+      "userId": "usr_community_3",
+      "type": "report_updated",
+      "title": "Issue Report Resolved: AeroVolt High-Power Plaza",
+      "message": "Your report regarding \"Power Outage\" at AeroVolt High-Power Plaza is now Resolved.",
+      "timestamp": "2026-10-29T11:28:24.311Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273303708",
+      "userId": "usr_community_2",
+      "type": "report_updated",
+      "title": "Issue Report Resolved: Zenith City Center EV Port",
+      "message": "Your report regarding \"Hardware Damage\" at Zenith City Center EV Port is now Resolved.",
+      "timestamp": "2026-10-29T11:28:23.708Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273301952",
+      "userId": "usr_community_2",
+      "type": "report_updated",
+      "title": "Issue Report In Progress: Zenith City Center EV Port",
+      "message": "Your report regarding \"Hardware Damage\" at Zenith City Center EV Port is now In Progress.",
+      "timestamp": "2026-10-29T11:28:21.952Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273300655",
+      "userId": "usr_demo",
+      "type": "report_updated",
+      "title": "Issue Report In Progress: VoltNex Supercharge Hub",
+      "message": "Your report regarding \"Faulty Connector\" at VoltNex Supercharge Hub is now In Progress.",
+      "timestamp": "2026-10-29T11:28:20.655Z",
+      "read": false
+    },
+    {
+      "id": "notif_1793273299281",
+      "userId": "usr_community_3",
+      "type": "report_updated",
+      "title": "Issue Report In Progress: AeroVolt High-Power Plaza",
+      "message": "Your report regarding \"Power Outage\" at AeroVolt High-Power Plaza is now In Progress.",
+      "timestamp": "2026-10-29T11:28:19.281Z",
+      "read": false
+    },
+    {
+      "id": "notif_1",
+      "userId": "usr_demo",
+      "type": "booking_confirmed",
+      "title": "Booking Confirmed #BK-829104",
+      "message": "Your charging slot at VoltNex Supercharge Hub (Slot 1) is reserved for Oct 5.",
+      "timestamp": "2026-10-05T08:30:00Z",
+      "read": false
+    },
+    {
+      "id": "notif_2",
+      "userId": "usr_demo",
+      "type": "station_alert",
+      "title": "Station Status Update",
+      "message": "EcoCharge Rapid Station has 4 ports available now. Optimal time to charge!",
+      "timestamp": "2026-10-06T12:00:00Z",
+      "read": true
+    },
+    {
+      "id": "notif_admin_1",
+      "userId": "usr_admin",
+      "type": "issue_alert",
+      "title": "New Station Fault Reported",
+      "message": "Alex Mercer reported a faulty connector on Slot 3 at VoltNex Supercharge Hub.",
+      "timestamp": "2026-10-18T10:15:00Z",
+      "read": false
+    }
+  ]
+}

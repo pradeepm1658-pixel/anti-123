@@ -1,0 +1,25 @@
+{
+  "name": "ev-chargex",
+  "version": "1.0.0",
+  "description": "EV ChargeX – Smart EV Charging Station Management System",
+  "private": true,
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "build": "node -e \"console.log('EV ChargeX static frontend ready in ./frontend')\"",
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "test": "npm test --prefix backend"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ev-chargex",
+    "ev",
+    "electric-vehicle",
+    "charging-station",
+    "recommendation-system",
+    "smart-energy"
+  ],
+  "license": "ISC"
+}

@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltNex | EV Charging Station Management & Smart Recommendation System</title>
+  <meta name="description" content="Intelligent Electric Vehicle charging station locator, smart multi-factor recommendation engine, and slot reservation management platform.">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       0. FULL-SCREEN PROFESSIONAL AUTHENTICATION PORTAL (FIRST SCREEN)
+       ============================================================ -->
+  <div class="auth-fullscreen-container" id="authScreen" style="display: flex;">
+    <div class="auth-card-wrapper">
+      
+      <!-- Brand Headline -->
+      <div class="auth-header-block">
+        <div class="auth-brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h1 class="auth-brand-title">VoltNex EV Network</h1>
+        <p class="auth-brand-subtitle">Smart EV Charging Station Management & Recommendation System</p>
+      </div>
+
+      <!-- Portal Entry Tracks (Driver vs Administrator vs Register) -->
+      <div class="auth-track-tabs">
+        <button class="auth-track-tab-btn active" id="authTabDriver" onclick="switchAuthTab('driver')">
+          <span>🚗 Driver Sign In</span>
+        </button>
+        <button class="auth-track-tab-btn admin" id="authTabAdmin" onclick="switchAuthTab('admin')">
+          <span>🛡️ Admin Portal</span>
+        </button>
+        <button class="auth-track-tab-btn" id="authTabRegister" onclick="switchAuthTab('register')">
+          <span>⚡ Register</span>
+        </button>
+      </div>
+
+      <!-- 1. EV DRIVER LOGIN FORM -->
+      <form id="authFormDriver" onsubmit="handleDriverLoginSubmit(event)">
+        <div class="auth-quick-fill-row">
+          <button type="button" class="auth-demo-badge-btn" onclick="quickFillDriver()">
+            <strong style="color: var(--primary);">Quick Demo:</strong> Driver Alex Mercer (Click to Fill)
+          </button>
+        </div>
+
+        <div class="auth-error-msg" id="driverLoginError"></div>
+
+        <div class="form-group">
+          <label class="form-label">Driver Email Address</label>
+          <input type="email" class="form-control" id="driverEmail" value="alex@example.com" placeholder="name@domain.com" required>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label class="form-label" style="margin: 0;">Password</label>
+            <a href="javascript:void(0)" onclick="switchAuthTab('forgot')" style="font-size: 0.78rem; color: var(--cyan); text-decoration: none;">Forgot Password?</a>
+          </div>
+          <input type="password" class="form-control" id="driverPassword" value="admin123" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-weight: 700; margin-top: 10px;">
+          Sign In to EV Driver Dashboard ➔
+        </button>
+
+        <div style="text-align: center; margin-top: 16px; font-size: 0.8rem; color: var(--text-muted);">
+          New to VoltNex? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color: var(--primary); font-weight: 600;">Create an EV Driver Account</a>
+        </div>
+      </form>
+
+      <!-- 2. STATION ADMINISTRATOR LOGIN FORM -->
+      <form id="authFormAdmin" onsubmit="handleAdminLoginSubmit(event)" style="display: none;">
+        <div class="admin-security-callout">
+          <span>🔒</span>
+          <div>
+            <strong>Restricted Administrative Access:</strong>
+            Station operators & network managers only. Driver accounts cannot access this portal.
+          </div>
+        </div>
+
+        <div class="auth-quick-fill-row">
+          <button type="button" class="auth-demo-badge-btn" onclick="quickFillAdmin()">
+            <strong style="color: var(--amber);">Quick Demo:</strong> System Administrator (Click to Fill)
+          </button>
+        </div>
+
+        <div class="auth-error-msg" id="adminLoginError"></div>
+
+        <div class="form-group">
+          <label class="form-label">Administrator Email</label>
+          <input type="email" class="form-control" id="adminEmail" value="admin@evcharge.com" placeholder="admin@evcharge.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Admin Security Key / Password</label>
+          <input type="password" class="form-control" id="adminPassword" value="admin123" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-weight: 700; margin-top: 10px; background: linear-gradient(135deg, var(--amber), #ea580c); color: #000;">
+          Authenticate as Administrator ➔
+        </button>
+      </form>
+
+      <!-- 3. NEW EV DRIVER REGISTRATION FORM -->
+      <form id="authFormRegister" onsubmit="handleDriverRegisterSubmit(event)" style="display: none;">
+        <div class="auth-error-msg" id="registerError"></div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="regName" placeholder="e.g. Maya Sharma" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="regEmail" placeholder="maya@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password (min. 6 chars)</label>
+            <input type="password" class="form-control" id="regPassword" placeholder="••••••••" required minlength="6">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" id="regConfirmPassword" placeholder="••••••••" required minlength="6">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">EV Model</label>
+            <select class="form-control" id="regVehicleModel">
+              <option value="Tesla Model 3 Long Range">Tesla Model 3 Long Range (78.1 kWh)</option>
+              <option value="Tata Nexon EV Max" selected>Tata Nexon EV Max (40.5 kWh)</option>
+              <option value="MG ZS EV">MG ZS EV (50.3 kWh)</option>
+              <option value="Hyundai Ioniq 5">Hyundai Ioniq 5 (72.6 kWh)</option>
+              <option value="Mahindra XUV400">Mahindra XUV400 (39.4 kWh)</option>
+              <option value="BMW i4 eDrive40">BMW i4 eDrive40 (83.9 kWh)</option>
+              <option value="Nissan Leaf e+">Nissan Leaf e+ (62.0 kWh)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Connector</label>
+            <select class="form-control" id="regConnector">
+              <option value="CCS2" selected>CCS2 (Standard DC Fast)</option>
+              <option value="Type 2">Type 2 (AC European)</option>
+              <option value="CHAdeMO">CHAdeMO (Japanese DC)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="font-size: 0.74rem; color: var(--text-dim); margin-bottom: 14px;">
+          🔒 Security Notice: Public registrations are automatically assigned verified EV Driver privileges. Administrator privileges must be authorized separately.
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-weight: 700;">
+          Create Driver Account & Proceed ➔
+        </button>
+
+        <div style="text-align: center; margin-top: 14px; font-size: 0.8rem; color: var(--text-muted);">
+          Already registered? <a href="javascript:void(0)" onclick="switchAuthTab('driver')" style="color: var(--primary); font-weight: 600;">Sign In Here</a>
+        </div>
+      </form>
+
+      <!-- 4. FORGOT / RESET PASSWORD FORM -->
+      <div id="authFormForgot" style="display: none;">
+        <!-- Step 1: Request Code -->
+        <form id="forgotStep1" onsubmit="handleForgotPasswordSubmit(event)">
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+            Enter your registered email address to generate an instant security verification code for password reset.
+          </div>
+
+          <div class="auth-error-msg" id="forgotError"></div>
+
+          <div class="form-group">
+            <label class="form-label">Registered Email</label>
+            <input type="email" class="form-control" id="forgotEmail" placeholder="your-email@domain.com" required>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-weight: 700;">
+            Generate Reset Verification Code ➔
+          </button>
+
+          <div style="text-align: center; margin-top: 14px;">
+            <a href="javascript:void(0)" onclick="switchAuthTab('driver')" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: none;">← Back to Sign In</a>
+          </div>
+        </form>
+
+        <!-- Step 2: Enter Verification Code & New Password -->
+        <form id="forgotStep2" onsubmit="handleResetPasswordSubmit(event)" style="display: none;">
+          <div style="font-size: 0.85rem; color: var(--primary); margin-bottom: 12px;" id="resetCodeHint">
+            Verification code generated! Enter your new password below.
+          </div>
+
+          <div class="auth-error-msg" id="resetError"></div>
+
+          <input type="hidden" id="resetCodeEmail">
+
+          <div class="form-group">
+            <label class="form-label">Verification Code (Reset Token)</label>
+            <input type="text" class="form-control" id="resetCodeToken" placeholder="RST-XXXX" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" id="resetNewPassword" placeholder="••••••••" required minlength="6">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" class="form-control" id="resetConfirmPassword" placeholder="••••••••" required minlength="6">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-weight: 700;">
+            Update Password & Return to Login ➔
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       APPLICATION MAIN LAYOUT (USER / ADMIN)
+       ============================================================ -->
+  <div class="app-container" id="appLayout" style="display: none;">
+    
+    <!-- 1. DEDICATED EV DRIVER SIDEBAR -->
+    <aside class="sidebar" id="userSidebar">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VoltNex EV</div>
+          <div class="brand-subtitle">Smart Driver Hub</div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item-header">Driver Navigation</li>
+        
+        <li>
+          <a class="nav-link active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>EV Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-view="recommendations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Smart Recommendations</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-view="map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+            <span>Interactive Map & Locator</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-view="bookings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>My Bookings</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-view="stations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Station Directory</span>
+          </a>
+        </li>
+
+        <li class="nav-item-header" style="margin-top: 10px;">Quick Actions</li>
+
+        <li>
+          <a class="nav-link" href="javascript:void(0)" onclick="openReportProblemModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>Report a Problem</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" href="javascript:void(0)" onclick="openProfileModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Vehicle & Profile</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- User Profile & Session Footer -->
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userSidebarName">Alex Mercer</div>
+            <span class="user-role-badge user">driver</span>
+          </div>
+          <button class="btn-icon btn-secondary" onclick="logoutUser()" title="Sign Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. DEDICATED STATION ADMINISTRATOR SIDEBAR -->
+    <aside class="sidebar" id="adminSidebar" style="display: none;">
+      <div class="brand-section">
+        <div class="brand-icon" style="background: linear-gradient(135deg, var(--amber), #ea580c);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VoltNex Admin</div>
+          <div class="brand-subtitle">Console • <span style="color:var(--amber); font-weight:700;">Manager</span></div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item-header">Platform Management</li>
+        
+        <li>
+          <a class="nav-link active" data-admin-view="admin-overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Overview & Stats</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-stations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>EV Stations (CRUD)</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-bookings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Booking Oversight</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>Station Fault Alerts</span>
+            <span class="badge-counter" id="adminAlertBadge" style="display:none; background: var(--rose);">0</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-users">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Registered Drivers</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-reviews">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Review Moderation</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Reports & Analytics</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-routes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+            <span>Corridor Routes</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="nav-link" data-admin-view="admin-vehicles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M5 17h-2v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2"></path><polyline points="9 5 9 11 15 11 15 5"></polyline></svg>
+            <span>EV Models & Connectors</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Admin Profile & Session Footer -->
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar" style="background: var(--amber); color: #000;">🛡️</div>
+          <div class="user-info">
+            <div class="user-name" id="adminUserName">Administrator</div>
+            <span class="user-role-badge admin">admin</span>
+          </div>
+          <button class="btn-icon btn-secondary" onclick="logoutUser()" title="Logout Administrator">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- 1. DEDICATED USER TOPBAR -->
+      <header class="topbar" id="userTopbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbarPageTitle">
+            Welcome, <strong id="userWelcomeName" style="color: var(--primary);">Alex</strong> 👋
+          </h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Find Nearest Station Quick Action -->
+          <button class="btn-find-nearest-topbar" id="topbarFindNearestBtn" onclick="window.findNearestStation(true)" title="Find Nearest EV Charging Station using GPS">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Find Nearest Station</span>
+          </button>
+
+          <!-- Location Selector -->
+          <div class="location-selector" title="Select Live GPS or switch test location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <select id="topbarLocationSelect">
+              <option value="gps" data-live-gps="true">📍 Live Device GPS (Detecting...)</option>
+              <optgroup label="Coimbatore, Tamil Nadu">
+                <option value="11.0180,76.9640">Coimbatore - Gandhipuram Central</option>
+                <option value="11.0260,77.0050">Coimbatore - Peelamedu / Avinashi Rd</option>
+                <option value="11.0100,76.9480">Coimbatore - RS Puram West</option>
+                <option value="11.0800,76.9950">Coimbatore - Saravanampatti IT Park</option>
+              </optgroup>
+              <optgroup label="Bengaluru, Karnataka">
+                <option value="12.9716,77.5946">Bengaluru - Central MG Road</option>
+                <option value="12.9850,77.6050">Bengaluru - Indiranagar / Greenway</option>
+                <option value="13.0350,77.6200">Bengaluru - Airport Highway</option>
+                <option value="12.9200,77.6100">Bengaluru - South Renewable Park</option>
+              </optgroup>
+              <optgroup label="Test Out-of-Range Empty State (>50 km)">
+                <option value="13.0827,80.2707">Chennai - Central (>300 km away)</option>
+                <option value="11.4102,76.6950">Ooty - Nilgiris (>60 km away)</option>
+              </optgroup>
+            </select>
+          </div>
+          <span id="locationModeBadge" class="loc-badge live" style="margin-left: 6px;">🟢 Live GPS</span>
+
+          <!-- Notifications Bell Button -->
+          <button class="btn-icon btn-secondary" onclick="toggleNotificationsDrawer()" title="View Notifications" style="position: relative;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span id="userNotifBadge" style="display:none; position:absolute; top:-4px; right:-4px; background:var(--primary); color:#000; font-size:0.65rem; font-weight:800; border-radius:10px; padding:1px 5px;">0</span>
+          </button>
+
+          <!-- Profile Settings -->
+          <button class="demo-pill-btn" onclick="openProfileModal()" title="Driver Vehicle & Profile Settings">
+            <span>⚙️ Profile</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button class="demo-pill-btn" onclick="logoutUser()" title="Sign Out">
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. DEDICATED ADMIN TOPBAR -->
+      <header class="topbar" id="adminTopbar" style="display: none; border-bottom-color: rgba(245, 158, 11, 0.3);">
+        <div class="topbar-left">
+          <h1 class="page-title" style="color: var(--amber);">
+            🛡️ VoltNex Administrator Console
+          </h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Pending Alerts Bell -->
+          <button class="btn-primary btn-sm" onclick="switchAdminSection('admin-reports')" style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--amber); color: var(--amber);">
+            <span>⚠️ Station Fault Alerts</span>
+          </button>
+
+          <!-- Reset Database Button -->
+          <button class="btn-secondary btn-sm" onclick="handleResetDatabase()" title="Reset database to seed values">
+            ↺ Reset Seed DB
+          </button>
+
+          <!-- Logout Button -->
+          <button class="demo-pill-btn" onclick="logoutUser()" title="Sign Out Administrator">
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Views -->
+      <main class="content-area">
+
+        <!-- ============================================================
+             1. EV USER DASHBOARD VIEW
+             ============================================================ -->
+        <section class="view-section active" id="view-dashboard">
+          
+          <!-- EV User Vehicle & Battery Telemetry Card -->
+          <div class="telemetry-banner">
+            <!-- Battery Circular Visualization -->
+            <div class="battery-card">
+              <div class="battery-ring-container">
+                <svg class="battery-circle-svg" viewBox="0 0 140 140">
+                  <circle class="battery-bg-circle" cx="70" cy="70" r="60"></circle>
+                  <circle class="battery-progress-circle" id="batteryProgressCircle" cx="70" cy="70" r="60"></circle>
+                </svg>
+                <div class="battery-center-text">
+                  <span class="battery-percent-value" id="batteryPercentVal">24%</span>
+                  <span class="battery-status-label" id="batteryStatusLabel">Low Battery</span>
+                </div>
+              </div>
+
+              <div class="battery-slider-control">
+                <div class="battery-slider-label">
+                  <span>Current Charge</span>
+                  <strong id="sliderCurrentVal" style="color: var(--primary);">24%</strong>
+                </div>
+                <input type="range" class="ev-range-slider" id="batterySlider" min="5" max="100" value="24" step="1">
+                <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 4px;">Drag slider to simulate vehicle battery drop</div>
+              </div>
+            </div>
+
+            <!-- Vehicle Specs & Energy Calculations -->
+            <div class="telemetry-details">
+              <div class="telemetry-top">
+                <div class="vehicle-headline">
+                  <div class="car-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                  </div>
+                  <div>
+                    <h2 class="vehicle-title" id="telemetryVehicleModel">Tesla Model 3 Long Range</h2>
+                    <div class="vehicle-subtitle" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                      <span>Connector: <strong style="color: var(--cyan);" id="telemetryConnectorBadge">CCS2</strong></span>
+                      <button type="button" class="btn-secondary btn-sm" onclick="openProfileModal()" style="font-size: 0.72rem; padding: 2px 8px; border-radius: var(--radius-full);">
+                        ⚙️ Change EV
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-outline-primary btn-sm" onclick="switchView('recommendations')">
+                  View Full Ranking ➔
+                </button>
+              </div>
+
+              <!-- Telemetry Metrics Grid -->
+              <div class="telemetry-grid">
+                <div class="telemetry-stat-card">
+                  <div class="stat-label">Battery Capacity</div>
+                  <div class="stat-value" id="telemetryCapacity">78.1 kWh</div>
+                  <div class="stat-sub">Lithium-ion Pack</div>
+                </div>
+                <div class="telemetry-stat-card">
+                  <div class="stat-label">Estimated Range</div>
+                  <div class="stat-value" id="telemetryRemainingRange" style="color: var(--cyan);">117 km</div>
+                  <div class="stat-sub">Based on current SOC</div>
+                </div>
+                <div class="telemetry-stat-card">
+                  <div class="stat-label">Energy Needed</div>
+                  <div class="stat-value" id="telemetryEnergyNeeded" style="color: var(--primary);">47.6 kWh</div>
+                  <div class="stat-sub">To target level</div>
+                </div>
+                <div class="telemetry-stat-card">
+                  <div class="stat-label">Target Charge</div>
+                  <div class="stat-value" id="targetPercentPill">85%</div>
+                  <div class="stat-sub">Recommended 80-85%</div>
+                </div>
+              </div>
+
+              <!-- Target Charging Level Selector -->
+              <div class="target-charging-bar">
+                <div class="target-label-group">
+                  <span style="font-size: 0.85rem; font-weight: 600;">Target Charge Level:</span>
+                  <span class="target-value-pill">85% Standard Fast Charge</span>
+                </div>
+                <div class="target-buttons-group">
+                  <button class="btn-target" data-target="80" onclick="setTargetBattery(80)">80%</button>
+                  <button class="btn-target active" data-target="85" onclick="setTargetBattery(85)">85%</button>
+                  <button class="btn-target" data-target="100" onclick="setTargetBattery(100)">100%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Nearest EV Charging Station Result Card -->
+          <div id="nearestStationDashboardContainer" class="nearest-station-container" style="margin-bottom: 24px;"></div>
+
+          <!-- Top Smart Recommendation Hero Banner -->
+          <div class="recommendation-hero-card" id="recommendationHeroCard">
+            <div class="recommendation-badge-row">
+              <span class="best-match-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Best Station Match
+              </span>
+              <div class="score-meter-pill">
+                <span>Recommendation Score:</span>
+                <strong id="recTotalScore">89%</strong>
+              </div>
+            </div>
+
+            <div class="rec-body-grid">
+              <div>
+                <h3 class="rec-station-title" id="recStationName">VoltNex Supercharge Hub</h3>
+                <div class="rec-station-loc" id="recStationLocation">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                  Tech Boulevard & 4th Avenue
+                </div>
+                <div class="rec-badges-list" id="recTagsContainer">
+                  <!-- Badges injected dynamically -->
+                </div>
+              </div>
+
+              <div class="rec-metrics-cluster">
+                <div class="rec-metric-item">
+                  <div class="val" id="recDistance" style="color: var(--cyan);">0.8 km</div>
+                  <div class="lbl">Distance</div>
+                </div>
+                <div class="rec-metric-item">
+                  <div class="val" id="recEstTime" style="color: var(--primary);">22 min</div>
+                  <div class="lbl">Est. Charge Time</div>
+                </div>
+                <div class="rec-metric-item">
+                  <div class="val" id="recEstCost" style="color: var(--text-main);">₹1,087.30</div>
+                  <div class="lbl">Est. Cost</div>
+                </div>
+              </div>
+
+              <div class="rec-actions">
+                <button class="btn-primary" id="recHeroBookBtn">
+                  <span>Reserve Slot Now</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <button class="btn-secondary" id="recHeroDetailsBtn">
+                  <span>Why Recommended?</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+            <div class="telemetry-stat-card">
+              <div class="stat-label">Stations Nearby</div>
+              <div class="stat-value" id="metricNearbyCount">7</div>
+              <div class="stat-sub">Within Metropolis area</div>
+            </div>
+            <div class="telemetry-stat-card">
+              <div class="stat-label">Available Charging Ports</div>
+              <div class="stat-value" id="metricAvailPorts" style="color: var(--primary);">22</div>
+              <div class="stat-sub">Ready for immediate plug-in</div>
+            </div>
+            <div class="telemetry-stat-card">
+              <div class="stat-label">Average Charging Rate</div>
+              <div class="stat-value" id="metricAvgCost" style="color: var(--cyan);">₹20.75/kWh</div>
+              <div class="stat-sub">Green energy standard</div>
+            </div>
+          </div>
+
+          <!-- Embedded Live Google Maps Satellite & Hybrid View Panel -->
+          <div class="dashboard-map-panel">
+            <div class="dashboard-map-panel-header">
+              <div class="panel-header-left">
+                <span class="satellite-live-badge">
+                  <span class="pulsing-live-dot"></span>
+                  🛰️ Google Maps Satellite & Hybrid Network
+                </span>
+                <span class="panel-subtitle">Live EV Station Pins & Current Driver GPS Location</span>
+              </div>
+              <div class="panel-header-right">
+                <div class="map-mini-controls">
+                  <button type="button" class="btn-sm btn-secondary" id="btnDashboardMyLocation" onclick="window.focusUserLocationOnMap()" title="Pan to Your Location">
+                    <span>🎯 My Location</span>
+                  </button>
+                  <button type="button" class="btn-sm btn-secondary" onclick="window.focusRecommendedStationOnMap()" title="Pan to Recommended Station">
+                    <span>★ Recommended</span>
+                  </button>
+                  <button type="button" class="btn-sm btn-outline-primary" onclick="switchView('map')" title="Expand to Full Interactive Map View">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    <span>Expand Full Map</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="dashboard-map-wrapper">
+              <div id="googleMapDashboard"></div>
+            </div>
+          </div>
+
+          <!-- Section Header & Filter Controls -->
+          <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div class="section-title-group" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <h2 class="section-title" style="margin: 0;">Nearby EV Charging Stations</h2>
+              <span class="radius-50km-pill" title="Only stations within 50 km radius of your coordinates are displayed">
+                <span class="pulsing-live-dot" style="width: 7px; height: 7px;"></span>
+                50 km Radius Search
+              </span>
+              <span id="dashboardLocationModeBadge" class="status-pill-live" style="font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #10b981;">
+                🟢 Live Device GPS
+              </span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button type="button" class="btn-primary btn-sm" id="btnRefreshNearbyStations" onclick="window.findNearestStation(true)" title="Refresh device location and recalculate nearby stations">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Refresh Location</span>
+              </button>
+              <button class="btn-outline-primary btn-sm" onclick="switchView('map')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
+                View on Map
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="stationSearchInput" placeholder="Search by station name, location, or connector..." oninput="refreshDashboardData()">
+            </div>
+
+            <div class="filter-pills-row">
+              <button class="filter-pill active" data-filter="all" onclick="setStationFilter('all')">All Stations</button>
+              <button class="filter-pill" data-filter="ultra-fast" onclick="setStationFilter('ultra-fast')">⚡ Ultra-Fast (120kW+)</button>
+              <button class="filter-pill" data-filter="available" onclick="setStationFilter('available')">🟢 Available Now</button>
+              <button class="filter-pill" id="filterPillValue" data-filter="value" onclick="setStationFilter('value')">💰 Best Value (&le; ₹18.26/kWh)</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Stations Grid -->
+          <div class="stations-grid" id="stationsGridContainer">
+            <!-- Injected by dashboard.js -->
+          </div>
+
+        </section>
+
+        <!-- ============================================================
+             2. SMART RECOMMENDATIONS VIEW
+             ============================================================ -->
+        <section class="view-section" id="view-recommendations">
+          
+          <!-- Explainable AI Scoring Formula Banner -->
+          <div class="score-formula-box">
+            <div class="formula-headline">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>Smart Recommendation Algorithm Formula</span>
+            </div>
+            
+            <div class="formula-expression">
+              Recommendation Score (100%) = Distance Score (30%) + Availability Score (25%) + Speed Score (25%) + User Preference Score (20%)
+            </div>
+
+            <div class="score-breakdown-grid">
+              <div class="score-factor-card">
+                <div class="score-factor-title">1. Distance Factor (30 pts)</div>
+                <div style="font-size: 0.85rem;">Calculates Haversine distance from vehicle GPS. Heavy penalties if distance exceeds current battery range.</div>
+              </div>
+              <div class="score-factor-card">
+                <div class="score-factor-title">2. Port Availability (25 pts)</div>
+                <div style="font-size: 0.85rem;">Calculates free ports vs total bays. If 0 bays free or station in maintenance, score drops to 0.</div>
+              </div>
+              <div class="score-factor-card">
+                <div class="score-factor-title">3. Charging Speed (25 pts)</div>
+                <div style="font-size: 0.85rem;">Evaluates DC kW output (50kW to 240kW) matched against vehicle maximum intake capabilities.</div>
+              </div>
+              <div class="score-factor-card">
+                <div class="score-factor-title">4. Preference & Price (20 pts)</div>
+                <div style="font-size: 0.85rem;">Matches vehicle plug standard (CCS2, Type 2, CHAdeMO), tariff ₹/kWh, and user amenities.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ranked List of Recommendations with Scoring Progress -->
+          <div class="section-header-row">
+            <h2 class="section-title">Algorithmic Station Suitability Rankings</h2>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;" id="recommendationsListContainer">
+            <!-- Injected by recommendations.js -->
+          </div>
+
+        </section>
+
+        <!-- ============================================================
+             3. INTERACTIVE MAP VIEW
+             ============================================================ -->
+        <section class="view-section" id="view-map">
+          <div class="map-view-wrapper">
+            <!-- Google Maps Interactive Satellite / Hybrid Map -->
+            <div class="map-container">
+              <!-- Floating Map Controls Bar -->
+              <div class="map-floating-controls" id="mapFloatingControls">
+                <div class="map-type-pills">
+                  <button type="button" class="map-pill active" id="btnMapHybrid" onclick="window.setGoogleMapType('hybrid')" title="Satellite imagery with road names and labels">
+                    <span>🛰️ Hybrid</span>
+                  </button>
+                  <button type="button" class="map-pill" id="btnMapSatellite" onclick="window.setGoogleMapType('satellite')" title="Pure satellite imagery">
+                    <span>🌍 Satellite</span>
+                  </button>
+                  <button type="button" class="map-pill" id="btnMapRoadmap" onclick="window.setGoogleMapType('roadmap')" title="Standard vector roadmap">
+                    <span>🗺️ Road</span>
+                  </button>
+                </div>
+                <div class="map-action-pills">
+                  <button type="button" class="map-pill" id="btnMapFindNearest" onclick="window.findNearestStation(true)" title="Find Nearest Station using GPS">
+                    <span>⚡ Find Nearest</span>
+                  </button>
+                  <button type="button" class="map-pill" id="btnMapMyLocation" onclick="window.focusUserLocationOnMap()" title="Pan to your location">
+                    <span>🎯 My Location</span>
+                  </button>
+                  <button type="button" class="map-pill" onclick="window.focusRecommendedStationOnMap()" title="Pan to Recommended Station">
+                    <span>★ Recommended</span>
+                  </button>
+                  <button type="button" class="map-pill" onclick="window.resetGoogleMapView()" title="Fit all stations">
+                    <span>⛶ Fit All</span>
+                  </button>
+                </div>
+              </div>
+              <div id="googleMap" style="width: 100%; height: 100%;"></div>
+            </div>
+
+            <!-- Map Side Stations Explorer -->
+            <div class="map-sidebar-list">
+              <!-- Dedicated Single Nearest Station Result in Map Sidebar -->
+              <div id="mapNearestStationContainer" class="map-nearest-container" style="border-bottom: 1px solid var(--border-subtle); padding: 12px 14px;"></div>
+
+              <div class="map-sidebar-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Charging Stations</h3>
+                  <span class="station-count-badge" id="mapStationCountBadge">0</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Click any station to focus camera and view live slots</div>
+              </div>
+              <div class="map-sidebar-content" id="mapSidebarContent">
+                <!-- Injected by map.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             4. MY BOOKINGS VIEW
+             ============================================================ -->
+        <section class="view-section" id="view-bookings">
+          <div class="section-header-row">
+            <h2 class="section-title">My Charging Reservations</h2>
+            <button class="btn-primary btn-sm" onclick="switchView('dashboard')">
+              + New Reservation
+            </button>
+          </div>
+
+          <!-- Booking Status Tabs Filter -->
+          <div class="booking-tabs-row">
+            <button class="booking-filter-btn active" data-status="all" onclick="filterBookings('all')">All Bookings</button>
+            <button class="booking-filter-btn" data-status="confirmed" onclick="filterBookings('confirmed')">🟢 Upcoming (Confirmed)</button>
+            <button class="booking-filter-btn" data-status="charging" onclick="filterBookings('charging')">⚡ Active (Charging)</button>
+            <button class="booking-filter-btn" data-status="completed" onclick="filterBookings('completed')">✓ Completed Sessions</button>
+            <button class="booking-filter-btn" data-status="cancelled" onclick="filterBookings('cancelled')">✕ Cancelled</button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Charging Station & Directions</th>
+                  <th>Assigned Bay</th>
+                  <th>Date & Time</th>
+                  <th>Energy & Cost (₹)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <!-- Injected by booking.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             5. STATIONS DIRECTORY VIEW
+             ============================================================ -->
+        <section class="view-section" id="view-stations">
+          <div class="section-header-row">
+            <h2 class="section-title">All Charging Stations in Network</h2>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="directorySearchInput" placeholder="Filter by station or address..." oninput="window.renderStationsDirectory ? window.renderStationsDirectory() : refreshDashboardData()">
+            </div>
+          </div>
+
+          <div class="stations-grid" id="directoryStationsGridContainer">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- ============================================================
+             6. ADMINISTRATOR PORTAL VIEW
+             ============================================================ -->
+        <section class="view-section" id="view-admin">
+          
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 1: OVERVIEW & STATS
+               ========================================================== -->
+          <div class="admin-sub-section active" id="admin-overview">
+            
+            <!-- Quick Alert Banner for Station Faults / Maintenance -->
+            <div id="adminOverviewAlertBanner" class="admin-security-callout" style="display:none; justify-content:space-between; align-items:center; margin-bottom: 20px; background: rgba(245, 158, 11, 0.12); border-color: var(--amber);">
+              <!-- Injected by admin.js -->
+            </div>
+
+            <!-- Admin Statistics KPI Row -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px;">
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Total Stations</div>
+                <div class="stat-value" id="adminTotalStations">--</div>
+                <div class="stat-sub">Registered Locations</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Active (Online)</div>
+                <div class="stat-value" id="adminActiveStations" style="color: var(--primary);">--</div>
+                <div class="stat-sub">Ready for Charging</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Unavailable</div>
+                <div class="stat-value" id="adminUnavailableStations" style="color: var(--rose);">--</div>
+                <div class="stat-sub">Busy or Maintenance</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Available / Total Ports</div>
+                <div class="stat-value" id="adminTotalPorts" style="color: var(--cyan);">--</div>
+                <div class="stat-sub">Live Bays</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Grid Utilization</div>
+                <div class="stat-value" id="adminUtilizationRate" style="color: var(--indigo);">--%</div>
+                <div class="stat-sub">Port Occupancy Rate</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value" id="adminTotalRevenue" style="color: var(--primary);">₹--</div>
+                <div class="stat-sub">Energy Sales</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Energy Delivered</div>
+                <div class="stat-value" id="adminTotalEnergy" style="color: var(--cyan);">-- kWh</div>
+                <div class="stat-sub">Total Clean Energy</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Total Bookings</div>
+                <div class="stat-value" id="adminTotalBookings">--</div>
+                <div class="stat-sub">Reservations Made</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Registered Drivers</div>
+                <div class="stat-value" id="adminTotalUsers">--</div>
+                <div class="stat-sub">Active EV Users</div>
+              </div>
+              <div class="telemetry-stat-card">
+                <div class="stat-label">Pending Reports</div>
+                <div class="stat-value" id="adminPendingReports" style="color: var(--amber);">--</div>
+                <div class="stat-sub">Needs Attention</div>
+              </div>
+            </div>
+
+            <!-- Quick Management Shortcuts -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px;">
+              <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px;">
+                <h3 style="font-size: 1rem; margin-bottom: 8px; color: var(--text-main);">⚡ EV Station Management</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">Add new charging hubs, edit specifications, adjust live available ports, or set operating status.</p>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn-primary btn-sm" onclick="switchAdminSection('admin-stations')">Manage Stations ➔</button>
+                  <button class="btn-outline-primary btn-sm" onclick="openAddStationModal()">+ Add Station</button>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px;">
+                <h3 style="font-size: 1rem; margin-bottom: 8px; color: var(--text-main);">⚠️ Station Alerts & Reports</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">Review user-submitted reports for faulty connectors, hardware faults, and schedule maintenance.</p>
+                <button class="btn-primary btn-sm" onclick="switchAdminSection('admin-reports')" style="background: var(--amber); color: #000; font-weight:700;">View Fault Alerts ➔</button>
+              </div>
+
+              <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px;">
+                <h3 style="font-size: 1rem; margin-bottom: 8px; color: var(--text-main);">📈 Analytics & Usage Reports</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">Inspect station utilization charts, booking completion distributions, and revenue in ₹.</p>
+                <button class="btn-primary btn-sm" onclick="switchAdminSection('admin-analytics')" style="background: var(--cyan); color: #000; font-weight:700;">View Analytics ➔</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 2: EV STATIONS MANAGEMENT (CRUD)
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-stations">
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-title">EV Station Infrastructure & Port Controls</h2>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">
+                  Use <strong>[ - ] and [ + ] buttons</strong> to adjust live port availability, edit station tariffs in ₹, or modify operating hours.
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-primary btn-sm" onclick="openAddStationModal()">
+                  + Add Station
+                </button>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Station Name & City</th>
+                    <th>Address & Coordinates</th>
+                    <th>Speed & Plugs</th>
+                    <th>Live Ports (Adjust)</th>
+                    <th>Tariff (₹/kWh)</th>
+                    <th>Operating Status</th>
+                    <th>Hours</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStationsTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 3: BOOKINGS OVERSIGHT
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-bookings">
+            <div class="section-header-row">
+              <h2 class="section-title">Network-Wide Reservations Oversight</h2>
+              <div style="display: flex; gap: 8px;">
+                <select id="adminBookingFilterStatus" onchange="loadAdminBookingsTable()" style="background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem;">
+                  <option value="all">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Charging">Charging</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <input type="text" id="adminBookingSearch" placeholder="Search driver, booking ID, station..." oninput="loadAdminBookingsTable()" style="background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem;">
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Driver</th>
+                    <th>Station & Bay</th>
+                    <th>Date & Time</th>
+                    <th>Revenue (₹)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 4: STATION REPORTS & FAULT ALERTS
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-reports">
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-title">Station Fault Reports & Maintenance Requests</h2>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">
+                  Issues reported by EV drivers regarding broken cables, damaged screens, voltage drops, or station outages.
+                </div>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Station & Bay</th>
+                    <th>Driver Details</th>
+                    <th>Issue Description</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReportsTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 5: REGISTERED EV DRIVERS
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-users">
+            <div class="section-header-row">
+              <h2 class="section-title">Registered EV Drivers Directory</h2>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Driver Profile</th>
+                    <th>Role</th>
+                    <th>Vehicle Specifications</th>
+                    <th>Default Location</th>
+                    <th>Activity</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 6: REVIEW MODERATION
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-reviews">
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-title">Station Reviews & Ratings Moderation</h2>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">
+                  Audit driver feedback, verify completed charging session comments, and remove inappropriate reviews.
+                </div>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Charging Hub</th>
+                    <th>Driver</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReviewsTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 7: REPORTS & ANALYTICS
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-analytics">
+            <div class="section-header-row">
+              <h2 class="section-title">Network Analytics & Revenue Summaries</h2>
+            </div>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px;">
+              <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--text-main);">Booking Completion Breakdown</h3>
+              <div id="analyticsBookingStatusBreakdown">
+                <!-- Injected by admin.js -->
+              </div>
+            </div>
+
+            <div class="section-header-row">
+              <h3 class="section-title" style="font-size: 1.1rem;">Station Usage & Revenue Performance in Indian Rupees (₹)</h3>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Station Name</th>
+                    <th>City</th>
+                    <th>Total Bookings</th>
+                    <th>Revenue Delivered (₹)</th>
+                    <th>Energy Dispensed (kWh)</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsStationUsageBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               ADMIN SUB-VIEW 8: CORRIDOR ROUTES & NAVIGATION
+               ========================================================== -->
+          <div class="admin-sub-section" id="admin-routes">
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-title">EV Highway Corridors & Route Navigation Data</h2>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">
+                  Manage high-traffic corridor data, connected charging stations, and direct Google Maps navigation links.
+                </div>
+              </div>
+              <div>
+                <button class="btn-primary btn-sm" onclick="openAddRouteModal()">
+                  + Add Corridor Route
+                </button>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Corridor Name & Compatibility</th>
+                    <th>Origin ➔ Destination</th>
+                    <th>Total Distance</th>
+                    <th>Stations En Route</th>
+                    <th>Corridor Status</th>
+                    <th>Navigation</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRoutesTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 9. EV Models Catalogue & Connector Compatibility Management -->
+          <div class="admin-sub-section" id="admin-vehicles">
+            <div class="section-header-row" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h2 class="section-title">EV Models Catalogue & Connector Compatibility</h2>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">
+                  Manage verified EV models, battery capacities, connector standards, and charging specifications.
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <input type="text" id="adminVehicleSearchInput" placeholder="🔍 Search model or brand..." oninput="filterAdminVehiclesTable()" style="background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; min-width: 200px;">
+                <select id="adminVehicleCategoryFilter" onchange="filterAdminVehiclesTable()" style="background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 12px; font-size: 0.82rem;">
+                  <option value="">All Categories</option>
+                  <option value="Electric Scooter">🛵 Electric Scooter</option>
+                  <option value="Electric Bike">🏍️ Electric Bike</option>
+                  <option value="Electric Three-Wheeler">🛺 Electric Three-Wheeler</option>
+                  <option value="Electric Car">🚗 Electric Car</option>
+                  <option value="Electric Commercial Vehicle">🚚 Electric Commercial</option>
+                </select>
+                <button class="btn-primary btn-sm" onclick="openAddVehicleModal()">
+                  + Add EV Model
+                </button>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Brand & Model</th>
+                    <th>Category</th>
+                    <th>Battery Pack</th>
+                    <th>Standard Connector</th>
+                    <th>Est. Range</th>
+                    <th>Max DC / AC Rate</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminVehiclesTableBody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+
+  <!-- 1. Slot Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Reserve EV Charging Slot</h3>
+        <button class="modal-close-btn" onclick="closeBookingModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleBookingSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Selected Station</label>
+            <select class="form-control" id="bookStationSelect" onchange="loadStationSlots(this.value)">
+              <!-- Options populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Charging Port / Slot</label>
+            <div class="slots-picker-grid" id="bookSlotsContainer">
+              <!-- Injected by booking.js -->
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Reservation Date</label>
+              <input type="date" class="form-control" id="bookDate" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Booking Duration</label>
+              <select class="form-control" id="bookDuration" onchange="if(window.updateBookingCostSummary) window.updateBookingCostSummary()">
+                <option value="30">30 Minutes</option>
+                <option value="45" selected>45 Minutes</option>
+                <option value="60">60 Minutes</option>
+                <option value="90">90 Minutes</option>
+                <option value="120">120 Minutes (Full Top-Up)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Preferred Time Window</label>
+            <select class="form-control" id="bookTimeSlot">
+              <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+              <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
+              <option value="12:00 PM - 01:00 PM">12:00 PM - 01:00 PM</option>
+              <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+              <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+              <option value="06:00 PM - 07:00 PM">06:00 PM - 07:00 PM</option>
+              <option value="08:00 PM - 09:00 PM">08:00 PM - 09:00 PM</option>
+            </select>
+          </div>
+
+          <!-- Energy & Cost Calculation Box -->
+          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 20px;" id="bookingSummaryBox">
+            <!-- Computed dynamically -->
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">
+            Confirm Reservation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Booking Confirmed Modal with QR Code -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box" style="text-align: center;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--primary);">✓ Reservation Confirmed!</h3>
+        <button class="modal-close-btn" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Your slot has been reserved. Scan this digital pass at the station terminal upon arrival.</p>
+
+        <!-- QR Code Simulation -->
+        <div class="qr-preview-box" id="qrCodeContainer">
+          <!-- Injected SVG QR -->
+        </div>
+
+        <div style="background: var(--bg-elevated); border-radius: var(--radius-md); padding: 14px; text-align: left; font-size: 0.85rem; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: var(--text-dim);">Booking ID:</span>
+            <strong id="confirmBookingId" style="color: var(--cyan);">--</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: var(--text-dim);">Station:</span>
+            <strong id="confirmStation">--</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: var(--text-dim);">Slot:</span>
+            <strong id="confirmSlot">--</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: var(--text-dim);">Time Window:</span>
+            <strong id="confirmDateTime">--</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: var(--text-dim);">Est. Energy Delivery:</span>
+            <strong id="confirmEnergy">--</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border-subtle);">
+            <span style="color: var(--text-dim);">Total Estimated:</span>
+            <strong id="confirmPrice" style="color: var(--primary); font-size: 1rem;">--</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn-secondary" style="flex: 1;" onclick="closeConfirmModal(); switchView('bookings');">
+            View in My Bookings
+          </button>
+          <button class="btn-primary" style="flex: 1;" onclick="closeConfirmModal();">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Explainable AI Score Breakdown Modal -->
+  <div class="modal-overlay" id="scoreModal">
+    <div class="modal-box score-modal-box">
+      <div class="modal-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.25rem;">📊</span>
+            <h3 class="modal-title" style="margin: 0;">Station Score Breakdown</h3>
+          </div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 3px;" id="scoreModalStationName">VoltNex Supercharge Hub</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeScoreModal()" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body score-modal-body">
+        <!-- Station Overview & Overall Score Meter -->
+        <div class="score-modal-hero">
+          <div class="score-modal-hero-left">
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-dim); margin-bottom: 2px;">
+              Recommendation Score
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span class="score-modal-hero-number" id="scoreModalTotal">89%</span>
+              <span class="score-match-badge" id="scoreModalSuitabilityBadge">🌟 Best Match</span>
+            </div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.35; margin-top: 4px;">
+              Algorithmic multi-factor suitability based on distance, battery range, power output, pricing, and connector standard.
+            </div>
+          </div>
+
+          <!-- Quick Station Metrics Pill Grid -->
+          <div class="score-modal-specs-grid">
+            <div class="score-spec-card">
+              <span class="score-spec-lbl">📍 Distance</span>
+              <strong class="score-spec-val" id="scoreModalSpecDistance">-- km</strong>
+            </div>
+            <div class="score-spec-card">
+              <span class="score-spec-lbl">⚡ Max Speed</span>
+              <strong class="score-spec-val" id="scoreModalSpecSpeed">-- kW</strong>
+            </div>
+            <div class="score-spec-card">
+              <span class="score-spec-lbl">🟢 Free Bays</span>
+              <strong class="score-spec-val" id="scoreModalSpecPorts">-- / --</strong>
+            </div>
+            <div class="score-spec-card">
+              <span class="score-spec-lbl">💰 Tariff</span>
+              <strong class="score-spec-val" id="scoreModalSpecPrice">₹--/kWh</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warning / Status Alert Box (if applicable) -->
+        <div id="scoreModalAlert" style="display: none; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.82rem; margin-bottom: 14px; line-height: 1.4;">
+        </div>
+
+        <!-- 6 Factor Progress Bars with Detailed Explanations -->
+        <div class="score-factors-list">
+          
+          <!-- Factor 1: Distance Score (30%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">📍</span>
+                <span>Distance Factor (Weight: 30%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: var(--cyan);" id="scoreValDistance">26 / 30 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarDistance" style="width: 87%; background: var(--cyan);"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplDistance">Calculating distance and range feasibility...</div>
+          </div>
+
+          <!-- Factor 2: Charging Speed Score (25%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">⚡</span>
+                <span>Charging Speed Score (Weight: 25%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: var(--indigo);" id="scoreValSpeed">22 / 25 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarSpeed" style="width: 88%; background: var(--indigo);"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplSpeed">Evaluating DC kW power against vehicle intake capacity...</div>
+          </div>
+
+          <!-- Factor 3: Charger Availability Score (25%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">🟢</span>
+                <span>Port Availability Score (Weight: 25%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: var(--primary);" id="scoreValAvail">21 / 25 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarAvail" style="width: 84%; background: var(--primary);"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplAvail">Calculating real-time bay availability and occupancy ratio...</div>
+          </div>
+
+          <!-- Factor 4: Connector Compatibility Score (12%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">🔌</span>
+                <span>Connector Compatibility Score (Weight: 12%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: var(--purple);" id="scoreValConnector">12 / 12 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarConnector" style="width: 100%; background: var(--purple);"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplConnector">Checking vehicle plug standard match...</div>
+          </div>
+
+          <!-- Factor 5: Price Score (5%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">💰</span>
+                <span>Price Score (Weight: 5%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: var(--amber);" id="scoreValPrice">4 / 5 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarPrice" style="width: 80%; background: var(--amber);"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplPrice">Comparing station tariff with regional benchmark in INR...</div>
+          </div>
+
+          <!-- Factor 6: Rating & Reliability Score (3%) -->
+          <div class="score-factor-item">
+            <div class="score-factor-header">
+              <div class="score-factor-name">
+                <span class="score-factor-icon">⭐</span>
+                <span>Driver Rating & Reputation (Weight: 3%)</span>
+              </div>
+              <strong class="score-factor-val" style="color: #38bdf8;" id="scoreValRating">3 / 3 pts</strong>
+            </div>
+            <div class="score-factor-bar-bg">
+              <div class="score-factor-bar-fill" id="scoreBarRating" style="width: 100%; background: #38bdf8;"></div>
+            </div>
+            <div class="score-factor-expl" id="scoreExplRating">Verified driver reviews and equipment uptime history...</div>
+          </div>
+
+          <!-- Legacy hidden fallback containers to preserve backward compatibility -->
+          <div style="display: none;">
+            <span id="scoreValPref"></span>
+            <div id="scoreBarPref"></div>
+            <span id="scoreExplPref"></span>
+          </div>
+
+        </div>
+
+        <div class="score-modal-actions">
+          <button class="btn-secondary" onclick="closeScoreModal()" style="flex: 1;">
+            Close Breakdown
+          </button>
+          <button class="btn-primary" id="scoreModalBookBtn" style="flex: 1.4;">
+            ⚡ Reserve Charging Bay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Add Station Modal (Admin) -->
+  <div class="modal-overlay" id="addStationModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New EV Charging Station</h3>
+        <button class="modal-close-btn" onclick="closeAddStationModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addStationForm" onsubmit="handleAddStationSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Station Name</label>
+            <input type="text" class="form-control" id="stName" placeholder="e.g. Nexus Fast Charge Terminal" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Street Address & Landmark</label>
+            <input type="text" class="form-control" id="stLocation" placeholder="e.g. Outer Ring Road, Sector 5" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" id="stCity" value="Metropolis">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Operating Status</label>
+              <select class="form-control" id="stStatus">
+                <option value="Online">Online</option>
+                <option value="Busy">Busy</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Latitude</label>
+              <input type="number" step="0.0001" class="form-control" id="stLat" value="12.9600" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Longitude</label>
+              <input type="number" step="0.0001" class="form-control" id="stLng" value="77.6100" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Charging Speed (kW)</label>
+              <input type="number" class="form-control" id="stSpeed" value="150" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Ports</label>
+              <input type="number" class="form-control" id="stPorts" value="6" min="1" max="20" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Price per kWh (₹)</label>
+              <input type="number" step="0.01" class="form-control" id="stPrice" value="21.50" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Operating Hours</label>
+              <input type="text" class="form-control" id="stHours" value="24/7" placeholder="e.g. 24/7" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Supported Connectors</label>
+            <div style="display: flex; gap: 14px; font-size: 0.85rem;">
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="stTypeCCS2" checked> CCS2
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="stTypeType2" checked> Type 2
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="stTypeCHAdeMO"> CHAdeMO
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">
+            Save Charging Station
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Edit Station Modal (Admin) -->
+  <div class="modal-overlay" id="editStationModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--amber);">Edit EV Charging Station</h3>
+        <button class="modal-close-btn" onclick="closeEditStationModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleEditStationSubmit(event)">
+          <input type="hidden" id="editStId">
+
+          <div class="form-group">
+            <label class="form-label">Station Name</label>
+            <input type="text" class="form-control" id="editStName" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Street Address & Landmark</label>
+            <input type="text" class="form-control" id="editStLocation" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" id="editStCity" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Operating Status</label>
+              <select class="form-control" id="editStStatus">
+                <option value="Online">Online</option>
+                <option value="Busy">Busy</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Latitude</label>
+              <input type="number" step="0.0001" class="form-control" id="editStLat" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Longitude</label>
+              <input type="number" step="0.0001" class="form-control" id="editStLng" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Charging Speed (kW)</label>
+              <input type="number" class="form-control" id="editStSpeed" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Operating Hours</label>
+              <input type="text" class="form-control" id="editStHours" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total Ports</label>
+              <input type="number" class="form-control" id="editStPorts" min="1" max="30" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Available Ports</label>
+              <input type="number" class="form-control" id="editStAvail" min="0" max="30" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Price per kWh (₹)</label>
+            <input type="number" step="0.01" class="form-control" id="editStPrice" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Supported Connectors</label>
+            <div style="display: flex; gap: 14px; font-size: 0.85rem;">
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="editStTypeCCS2"> CCS2
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="editStTypeType2"> Type 2
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="editStTypeCHAdeMO"> CHAdeMO
+              </label>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="closeEditStationModal()">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:2; background: var(--amber); color: #000; font-weight:700;">
+              Save Station Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5b. Add Corridor Route Modal (Admin) -->
+  <div class="modal-overlay" id="addRouteModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Add EV Highway Corridor Route</h3>
+        <button class="modal-close-btn" onclick="closeAddRouteModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addRouteForm" onsubmit="handleAddRouteSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Corridor Route Name</label>
+            <input type="text" class="form-control" id="rtName" placeholder="e.g. Coimbatore - Salem Expressway Corridor" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Origin City / Landmark</label>
+              <input type="text" class="form-control" id="rtOrigin" placeholder="e.g. Coimbatore" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destination City / Landmark</label>
+              <input type="text" class="form-control" id="rtDestination" placeholder="e.g. Salem" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total Distance (km)</label>
+              <input type="number" step="0.1" class="form-control" id="rtDistance" value="165.0" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Recommended EV Vehicles</label>
+              <input type="text" class="form-control" id="rtVehicleType" value="All EV Models (CCS2, Type 2)" placeholder="e.g. All EV Models">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">
+            Save Corridor Route
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5b. Add / Edit EV Model Modal (Admin) -->
+  <div class="modal-overlay" id="adminVehicleModal">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="adminVehicleModalTitle">Add New EV Model</h3>
+        <button class="modal-close-btn" onclick="closeAdminVehicleModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminVehicleForm" onsubmit="handleAdminVehicleSubmit(event)">
+          <input type="hidden" id="adminVehicleId">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Brand Name *</label>
+              <input type="text" class="form-control" id="adminVehBrand" placeholder="e.g. Tata, Ather, Ola" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Model Name *</label>
+              <input type="text" class="form-control" id="adminVehModel" placeholder="e.g. Nexon EV Long Range" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-control" id="adminVehCategory" required>
+                <option value="Electric Scooter">🛵 Electric Scooter</option>
+                <option value="Electric Bike">🏍️ Electric Bike</option>
+                <option value="Electric Three-Wheeler">🛺 Electric Three-Wheeler</option>
+                <option value="Electric Car" selected>🚗 Electric Car</option>
+                <option value="Electric Commercial Vehicle">🚚 Electric Commercial Vehicle</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Battery Capacity (kWh) *</label>
+              <input type="number" step="0.1" class="form-control" id="adminVehBattery" placeholder="e.g. 40.5" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Standard Connector *</label>
+              <select class="form-control" id="adminVehConnector" required>
+                <option value="CCS2">CCS2 (Type 2 Combo Fast DC)</option>
+                <option value="Type 2">Type 2 (AC European Standard)</option>
+                <option value="16A 3-Pin Socket">16A 3-Pin Domestic Socket</option>
+                <option value="Ather Grid / LEVC">Ather Grid / LEVC Standard</option>
+                <option value="CHAdeMO">CHAdeMO (DC Fast)</option>
+                <option value="GB/T">GB/T</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Est. Range (km)</label>
+              <input type="number" class="form-control" id="adminVehRange" placeholder="e.g. 350">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Max Fast Charge Rate (kW)</label>
+              <input type="number" step="1" class="form-control" id="adminVehMaxRate" placeholder="e.g. 50">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Image URL (Optional)</label>
+              <input type="text" class="form-control" id="adminVehImage" placeholder="https://...">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="closeAdminVehicleModal()">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:2;" id="adminVehicleSubmitBtn">Save Model</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Station Details Modal (User) -->
+  <div class="modal-overlay" id="stationDetailsModal">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="detailsStName">Station Details</h3>
+          <div style="font-size: 0.8rem; color: var(--text-dim);" id="detailsStLocation">--</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeStationDetailsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+          <div style="background: var(--bg-elevated); padding: 10px; border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 0.72rem; color: var(--text-dim);">SPEED</div>
+            <strong id="detailsStSpeed" style="font-size: 0.95rem; color: var(--cyan);">--</strong>
+          </div>
+          <div style="background: var(--bg-elevated); padding: 10px; border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 0.72rem; color: var(--text-dim);">PRICE</div>
+            <strong id="detailsStPrice" style="font-size: 0.95rem; color: var(--primary);">--</strong>
+          </div>
+          <div style="background: var(--bg-elevated); padding: 10px; border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 0.72rem; color: var(--text-dim);">STATUS</div>
+            <strong id="detailsStPorts" style="font-size: 0.85rem; color: var(--text-main);">--</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 14px; padding: 0 4px;">
+          <span style="color: var(--text-muted);" id="detailsStHours">24/7 Operating Hours</span>
+          <span style="color: #fbbf24; font-weight: 700;" id="detailsStRating">★ 4.8</span>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label class="form-label">Station Amenities</label>
+          <div id="detailsStAmenities" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label class="form-label">Charging Bays & Plug Standards</label>
+          <div id="detailsStConnectors" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <a id="detailsDirectionsBtn" href="#" target="_blank" class="btn-secondary" style="flex: 1; text-align: center; text-decoration: none; display: flex; align-items:center; justify-content:center; gap: 6px;">
+            📍 Google Maps Route
+          </a>
+          <button id="detailsReportBtn" class="btn-secondary" style="flex: 1; color: var(--rose);">
+            ⚠️ Report Issue
+          </button>
+          <button id="detailsBookBtn" class="btn-primary" style="flex: 1.3;">
+            ⚡ Reserve Bay
+          </button>
+        </div>
+
+        <div>
+          <label class="form-label">Driver Reviews & Ratings</label>
+          <div id="detailsReviewsList" style="max-height: 200px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Driver Review Modal -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="reviewStationTitle">Rate Charging Station</h3>
+        <button class="modal-close-btn" onclick="closeReviewModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleReviewSubmit(event)">
+          <input type="hidden" id="reviewStationId">
+          <input type="hidden" id="reviewBookingId">
+
+          <div class="form-group" style="text-align: center;">
+            <label class="form-label">Overall Experience Rating</label>
+            <div style="font-size: 2rem; cursor: pointer; user-select: none; display: flex; justify-content: center; gap: 8px; margin: 8px 0;">
+              <span id="star_1" onclick="setReviewStar(1)">★</span>
+              <span id="star_2" onclick="setReviewStar(2)">★</span>
+              <span id="star_3" onclick="setReviewStar(3)">★</span>
+              <span id="star_4" onclick="setReviewStar(4)">★</span>
+              <span id="star_5" onclick="setReviewStar(5)">★</span>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-dim);">Tap a star to rate from 1 to 5</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Review & Feedback</label>
+            <textarea class="form-control" id="reviewComment" rows="3" placeholder="Share your experience (charger speed, cleanliness, bay accessibility)..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">
+            Submit Verified Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Report Problem Modal -->
+  <div class="modal-overlay" id="reportProblemModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--rose);">⚠️ Report Station Issue</h3>
+        <button class="modal-close-btn" onclick="closeReportProblemModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleReportProblemSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Charging Station</label>
+            <select class="form-control" id="reportStationSelect" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Bay / Slot</label>
+              <input type="text" class="form-control" id="reportSlotInput" value="Slot 1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Issue Category</label>
+              <select class="form-control" id="reportIssueType">
+                <option value="Hardware Fault">Hardware Fault / Damaged Cable</option>
+                <option value="Charger Offline">Charger Offline / Power Cut</option>
+                <option value="Slow Charging">Slow Charging / Speed Derating</option>
+                <option value="Occupied by ICE">Bay Blocked by Non-EV</option>
+                <option value="Software Glitch">Terminal Screen Error</option>
+                <option value="Incorrect Information">Incorrect Station Info</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Severity Level</label>
+            <select class="form-control" id="reportSeverity">
+              <option value="Medium">Medium - Usable with caution</option>
+              <option value="High">High - Connector completely inoperable</option>
+              <option value="Low">Low - Cosmetic or minor discrepancy</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Problem Description</label>
+            <textarea class="form-control" id="reportDescription" rows="3" placeholder="Describe the problem you encountered so our engineers can fix it..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; background: var(--rose);">
+            Transmit Problem Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Driver Profile & Vehicle Settings Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-box" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ Driver Profile & Vehicle Settings</h3>
+        <button class="modal-close-btn" onclick="closeProfileModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleProfileSubmit(event)">
+          
+          <!-- User Account Information -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Driver Name</label>
+              <input type="text" class="form-control" id="profileName" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email (Read Only)</label>
+              <input type="email" class="form-control" id="profileEmail" disabled style="opacity: 0.7;">
+            </div>
+          </div>
+
+          <div class="profile-section-divider">
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--primary); display: flex; align-items: center; gap: 6px;">
+              <span>⚡</span> <span>Vehicle Settings & Specifications</span>
+            </div>
+            <div style="font-size: 0.76rem; color: var(--text-dim); margin-top: 2px;">
+              Choose from 140+ verified Indian EV models across 5 categories, or enter a custom EV model.
+            </div>
+          </div>
+
+          <!-- Category Quick Filter Buttons -->
+          <div class="form-group" style="margin-bottom: 8px;">
+            <label class="form-label">Filter by Category</label>
+            <div class="ev-category-pill-row" id="profileCategoryPills">
+              <button type="button" class="category-pill-btn active" data-cat="all" onclick="filterProfileCategory('all')">All</button>
+              <button type="button" class="category-pill-btn" data-cat="Electric Scooter" onclick="filterProfileCategory('Electric Scooter')">🛵 Scooters</button>
+              <button type="button" class="category-pill-btn" data-cat="Electric Bike" onclick="filterProfileCategory('Electric Bike')">🏍️ Bikes</button>
+              <button type="button" class="category-pill-btn" data-cat="Electric Three-Wheeler" onclick="filterProfileCategory('Electric Three-Wheeler')">🛺 3-Wheelers</button>
+              <button type="button" class="category-pill-btn" data-cat="Electric Car" onclick="filterProfileCategory('Electric Car')">🚗 Cars</button>
+              <button type="button" class="category-pill-btn" data-cat="Electric Commercial Vehicle" onclick="filterProfileCategory('Electric Commercial Vehicle')">🚚 Commercial</button>
+            </div>
+          </div>
+
+          <!-- Brand & Search Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">EV Brand</label>
+              <select class="form-control" id="profileVehicleBrand" onchange="onProfileBrandChange()">
+                <option value="all">All Brands (Tata, Ola, Ather, etc.)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Search Model Name</label>
+              <input type="text" class="form-control" id="profileModelSearchInput" placeholder="🔍 Type model name..." oninput="onProfileModelSearch()">
+            </div>
+          </div>
+
+          <!-- EV Model Selection Dropdown -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <label class="form-label" style="margin: 0;">EV Model Selection</label>
+              <span id="profileModelCountBadge" style="font-size: 0.72rem; color: var(--text-dim);">140+ Models</span>
+            </div>
+            <select class="form-control" id="profileVehicleModel" onchange="onProfileModelChange()" style="font-size: 0.88rem;">
+              <!-- Populated dynamically with optgroups and custom option -->
+            </select>
+          </div>
+
+          <!-- Model Details Preview Card -->
+          <div class="vehicle-specs-preview-card" id="profileModelDetailsBadge" style="display: none;">
+            <div class="preview-header">
+              <span class="preview-badge" id="previewCategoryBadge">🚗 Electric Car</span>
+              <span class="preview-title" id="previewModelTitle">Tata Nexon EV</span>
+            </div>
+            <div class="preview-metrics-grid">
+              <div class="preview-metric">
+                <span class="p-label">Battery Capacity</span>
+                <span class="p-val" id="previewBatteryVal">40.5 kWh</span>
+              </div>
+              <div class="preview-metric">
+                <span class="p-label">Connector Standard</span>
+                <span class="p-val" id="previewConnectorVal">CCS2</span>
+              </div>
+              <div class="preview-metric">
+                <span class="p-label">Max DC/AC Rate</span>
+                <span class="p-val" id="previewSpeedVal">50 kW</span>
+              </div>
+              <div class="preview-metric">
+                <span class="p-label">Est. Range</span>
+                <span class="p-val" id="previewRangeVal">~465 km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other / Custom EV Entry Card (Shown when 'Other / My EV Model Not Listed' selected) -->
+          <div class="custom-vehicle-card" id="profileCustomVehicleFields" style="display: none;">
+            <div class="custom-card-header">
+              <span>✍️ Custom EV Model Entry</span>
+              <span class="custom-card-tag">Manual Details</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; margin-bottom: 10px;">
+              Enter your vehicle details below. Custom models will be saved in your profile and integrated with the charging recommendation engine.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Vehicle Brand Name *</label>
+                <input type="text" class="form-control" id="customBrand" placeholder="e.g. New EV Brand / Startup">
+              </div>
+              <div class="form-group">
+                <label class="form-label">EV Model Name *</label>
+                <input type="text" class="form-control" id="customModel" placeholder="e.g. My Electric Scooter Pro">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Vehicle Category *</label>
+                <select class="form-control" id="customCategory">
+                  <option value="Electric Scooter">🛵 Electric Scooter</option>
+                  <option value="Electric Bike">🏍️ Electric Bike</option>
+                  <option value="Electric Three-Wheeler">🛺 Electric Three-Wheeler</option>
+                  <option value="Electric Car">🚗 Electric Car</option>
+                  <option value="Electric Commercial Vehicle">🚚 Electric Commercial Vehicle</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Battery Capacity (kWh) <span style="font-weight: 400; opacity: 0.7;">(Optional)</span></label>
+                <input type="number" step="0.1" class="form-control" id="customBatteryCapacity" placeholder="e.g. 3.5">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Connector Type <span style="font-weight: 400; opacity: 0.7;">(Optional)</span></label>
+              <select class="form-control" id="customConnector">
+                <option value="16A 3-Pin Socket">16A 3-Pin Standard Socket (Universal for 2W & 3W)</option>
+                <option value="CCS2">CCS2 (Standard DC Fast for 4W)</option>
+                <option value="Type 2">Type 2 (AC European Standard)</option>
+                <option value="Ather Grid / LEVC">Ather Grid / LEVC (Light EV Fast DC/AC)</option>
+                <option value="CHAdeMO">CHAdeMO (DC Fast)</option>
+                <option value="Unknown / Needs Verification">Other / Unknown (Compatibility Needs Verification)</option>
+              </select>
+              <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 4px;">
+                ℹ️ If unknown, stations will show a verification notice and will not assume automatic fast charger compatibility.
+              </div>
+            </div>
+          </div>
+
+          <!-- Battery & Telemetry Form Row -->
+          <div class="form-row" style="margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label">Battery Capacity (kWh)</label>
+              <input type="number" step="0.1" class="form-control" id="profileBatteryCapacity" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Connector</label>
+              <select class="form-control" id="profileConnector">
+                <option value="CCS2">CCS2 (Standard DC Fast Charge)</option>
+                <option value="Type 2">Type 2 (AC Standard)</option>
+                <option value="16A 3-Pin Socket">16A 3-Pin Socket (Universal 2W / 3W)</option>
+                <option value="Ather Grid / LEVC">Ather Grid / LEVC (Fast Light EV)</option>
+                <option value="CHAdeMO">CHAdeMO (DC Japanese)</option>
+                <option value="Unknown / Needs Verification">Unknown / Needs Verification</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Current Battery SOC (%)</label>
+              <input type="number" min="5" max="100" class="form-control" id="profileCurrentSoc" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Charge Level (%)</label>
+              <input type="number" min="50" max="100" class="form-control" id="profileTargetSoc" required>
+            </div>
+          </div>
+
+          <!-- Multi-Vehicle Saved Garage Quick View -->
+          <div class="profile-garage-section" id="profileGarageSection" style="display: none; margin-top: 10px;">
+            <label class="form-label" style="display: flex; justify-content: space-between;">
+              <span>My Saved Vehicles</span>
+              <span style="font-size: 0.72rem; color: var(--primary);">Click to switch active EV</span>
+            </label>
+            <div class="garage-chips-row" id="profileGarageChips">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Save Action Buttons -->
+          <div style="display: flex; gap: 8px; margin-top: 14px;">
+            <button type="submit" class="btn-primary" style="flex: 2; padding: 11px;">
+              💾 Save Profile & Activate Vehicle
+            </button>
+            <button type="button" class="btn-secondary" onclick="addCurrentAsGarageVehicle()" style="flex: 1; font-size: 0.8rem; padding: 11px;" title="Add as another vehicle in your multi-vehicle garage">
+              ➕ Add to Garage
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Driver Notifications Drawer -->
+  <aside class="notifications-drawer" id="notificationsDrawer">
+    <div class="notifications-header">
+      <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">🔔 Notification Center</div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-secondary btn-sm" onclick="markAllNotificationsRead()" style="font-size: 0.72rem; padding: 3px 8px;">Mark All Read</button>
+        <button class="modal-close-btn" onclick="toggleNotificationsDrawer()">✕</button>
+      </div>
+    </div>
+    <div class="notifications-body" id="notificationsList">
+      <!-- Injected by app.js -->
+    </div>
+  </aside>
+
+  <!-- Client Config & Google Maps Integration -->
+  <script src="js/config.js"></script>
+  <script src="js/currency.js"></script>
+
+  <!-- Application Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/nearestStation.js"></script>
+  <script src="js/recommendations.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
