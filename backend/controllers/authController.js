@@ -8,6 +8,9 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const register = async (req, res) => {
   try {
+    if (!JWT_SECRET) {
+      return res.status(500).json({ success: false, message: 'Server configuration error: JWT_SECRET environment variable is not configured.' });
+    }
     const { name, email, password, confirmPassword, vehicle, location } = req.body;
 
     if (!name || !name.trim()) {
@@ -89,6 +92,9 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   try {
+    if (!JWT_SECRET) {
+      return res.status(500).json({ success: false, message: 'Server configuration error: JWT_SECRET environment variable is not configured.' });
+    }
     const { email, password, role } = req.body;
 
     if (!email || !password) {

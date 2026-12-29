@@ -1,6 +1,12 @@
 // API Client for EV Charging Management & Smart Recommendation System
 
 const API_BASE = (function() {
+  const configured = window.APP_CONFIG && typeof window.APP_CONFIG.API_BASE_URL === 'string'
+    ? window.APP_CONFIG.API_BASE_URL.trim()
+    : '';
+  if (configured) {
+    return configured.replace(/\/$/, '');
+  }
   const origin = window.location.origin || '';
   if (origin.includes(':5000')) {
     return `${origin}/api`;
@@ -10,6 +16,7 @@ const API_BASE = (function() {
   }
   return '/api';
 })();
+window.API_BASE = API_BASE;
 
 class ApiClient {
   constructor() {
@@ -42,7 +49,10 @@ class ApiClient {
         headers
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await response.json()
+        : { message: `Server returned non-JSON response (${response.status})` };
 
       if (!response.ok) {
         throw new Error(data.message || `Request failed with status ${response.status}`);

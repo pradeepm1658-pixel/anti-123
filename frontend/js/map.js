@@ -29,9 +29,10 @@ async function getGoogleMapsApiKey() {
     return window.APP_CONFIG.GOOGLE_MAPS_API_KEY.trim();
   }
 
-  // Check backend /api/config
+  // Check backend /api/config (respects configured API_BASE_URL for split deployments)
   try {
-    const res = await fetch('/api/config');
+    const baseUrl = window.API_BASE || '/api';
+    const res = await fetch(`${baseUrl}/config`);
     if (res.ok) {
       const data = await res.json();
       if (data && data.googleMapsApiKey && data.googleMapsApiKey.trim()) {

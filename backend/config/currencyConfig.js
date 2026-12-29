@@ -3,7 +3,8 @@
 // Configurable exchange rate and INR currency formatting for EV Charging System
 // ==============================================================================
 
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const USD_TO_INR_RATE = parseFloat(process.env.USD_TO_INR_RATE) || 83.0;
 const CURRENCY_SYMBOL = '₹';

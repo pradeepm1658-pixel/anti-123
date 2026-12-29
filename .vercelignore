@@ -1,0 +1,11 @@
+# Ignore duplicate nested folder and local/secret files during Vercel CLI deploys
+anti 1/
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/data/storage.json
+backend/scratch/
+node_modules/
+backend/node_modules/
+.git/
+*.log

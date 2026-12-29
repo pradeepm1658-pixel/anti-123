@@ -10,6 +10,10 @@
 // ==============================================================================
 
 window.APP_CONFIG = {
+  // Optional: Set only if deploying frontend and backend as SEPARATE Vercel projects.
+  // Example: "https://your-ev-chargex-api.vercel.app/api"
+  // Leave blank ("") for the default unified Vercel deployment (uses same-origin /api).
+  API_BASE_URL: "",
   GOOGLE_MAPS_API_KEY: "",
   CURRENCY: {
     CODE: "INR",
